@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
 
 /** Which project the URL hash points at. Each project owns everything after its own prefix. */
-export type Area = 'home' | 'notion' | 'db'
+export type Area = 'home' | 'notion' | 'db' | 'arch'
 
 export function areaOf(hash: string): Area {
   const first = hash.replace(/^#\/?/, '').split('/')[0]
   if (first === 'notion') return 'notion'
   if (first === 'db') return 'db'
+  if (first === 'arch') return 'arch'
   return 'home'
 }
 

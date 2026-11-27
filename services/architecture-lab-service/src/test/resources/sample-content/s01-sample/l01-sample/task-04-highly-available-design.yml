@@ -1,0 +1,40 @@
+id: highly-available-design
+title: Remove the single point of failure
+kind: graph
+difficulty: medium
+statement: |
+  Clients reach a database through application servers. Build a diagram where no single machine failing
+  cuts clients off from the data.
+hints:
+  - "Anything with only one instance between the client and the database is a single point of failure."
+components:
+  - {id: client, label: Client}
+  - {id: lb, label: Load balancer}
+  - {id: app, label: App server}
+  - {id: db, label: Database}
+rules:
+  - {type: has, component: app, min: 2, description: "At least two app servers"}
+  - {type: edge, from: client, to: lb, description: "Clients talk to a load balancer"}
+  - {type: every-incoming, component: app, from: lb, description: "Every app server sits behind a load balancer"}
+  - {type: every-outgoing, component: app, to: db, description: "Every app server can reach the database"}
+  - {type: no-edge, from: client, to: db, description: "Clients never talk to the database directly"}
+  - {type: no-spof, from: client, to: db, ignore: [client, db], description: "No single failure between clients and the database (the database itself excluded)"}
+solution:
+  nodes:
+    - {id: n1, type: client}
+    - {id: n2, type: lb}
+    - {id: n3, type: lb}
+    - {id: n4, type: app}
+    - {id: n5, type: app}
+    - {id: n6, type: db}
+  edges:
+    - {from: n1, to: n2}
+    - {from: n1, to: n3}
+    - {from: n2, to: n4}
+    - {from: n2, to: n5}
+    - {from: n3, to: n4}
+    - {from: n3, to: n5}
+    - {from: n4, to: n6}
+    - {from: n5, to: n6}
+explanation: |
+  Two load balancers and two app servers mean losing any one of them still leaves a path from the client to the database.

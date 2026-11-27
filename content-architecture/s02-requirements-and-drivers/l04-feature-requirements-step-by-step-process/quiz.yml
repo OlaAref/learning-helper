@@ -1,0 +1,73 @@
+questions:
+  - id: q1
+    prompt: What is the correct order of the three steps for capturing functional requirements formally?
+    options:
+      - "Draw the sequence diagram, then list use cases, then identify actors"
+      - "List use cases, then identify actors, then pick a database"
+      - "Identify the actors, describe their use cases, then expand each use case into a flow of events"
+      - "Identify the actors, choose the API protocol, then write the use cases"
+    answer: 2
+    explanation: |
+      Without actors you miss their use cases; without use cases you have nothing to expand. Each use case is then
+      expanded into a flow of events: the action and the data moving to and from the system.
+  - id: q2
+    prompt: Which statement correctly separates a **use case** from a **user flow**?
+    options:
+      - "A use case is a scenario in which the system is used to achieve a user's goal; a user flow is the detailed step-by-step or graphical representation of such a use case"
+      - "A use case is the diagram; a user flow is the written title"
+      - "They are the same thing with two names"
+      - "A use case describes quality attributes; a user flow describes constraints"
+    answer: 0
+    explanation: |
+      Example: "successful match between rider and driver" is a use case. Its user flow is the ordered interaction:
+      driver announces route, rider requests ride, system matches, both are notified, ride starts, ride ends, payment.
+  - id: q3
+    prompt: |
+      In the hitchhiking service, "a rider cannot find any driver willing to pick them up" is…
+    options:
+      - "Not a use case, because nothing is achieved"
+      - "A quality attribute"
+      - "A constraint"
+      - "A valid use case: an unsuccessful outcome is still a scenario the system must handle"
+    answer: 3
+    explanation: |
+      The lecture lists the unsuccessful match next to registration, login and the successful match. Failure paths are
+      scenarios too, and they usually drive requirements such as notifications and timeouts.
+  - id: q4
+    prompt: |
+      Which description of a **sequence diagram** matches the lecture?
+    options:
+      - "Time flows left to right and each arrow is a database table"
+      - "Each entity is a vertical line, time goes from top to bottom, arrows show calls and dashed arrows show responses"
+      - "Boxes show deployment servers and lines show network cables"
+      - "It lists quality attributes in order of priority"
+    answer: 1
+    explanation: |
+      Sequence diagrams are part of UML and are used widely to show interactions between entities (not only objects).
+      The lecture also notes that UML is not strictly followed in the industry and there is no standard notation for
+      high-level architecture.
+  - id: q5
+    prompt: |
+      Predict: you write each interaction of the "successful match" flow in a sequence diagram, noting the data sent in
+      every message. What does the lecture say you can **derive** from it?
+    options:
+      - "The database schema, exactly"
+      - "The future API of the system: each interaction between an actor and the system is an API call and the data is its arguments"
+      - "The number of servers needed"
+      - "The deployment pipeline"
+    answer: 1
+    explanation: |
+      That is the side benefit of capturing flows. Exact schemas, server counts and pipelines depend on quality
+      attributes and constraints, not just on the flow of events.
+  - id: q6
+    prompt: |
+      Why is "just ask the client to describe everything the system must do" a weak way to collect features for a complex system?
+    options:
+      - "Clients are never allowed to describe features"
+      - "Use cases are legally required"
+      - "With many features and several actors, a free description is likely to forget details; actors, use cases and flows give a systematic way to find them"
+      - "Because it produces too many sequence diagrams"
+    answer: 2
+    explanation: |
+      Systematic capture finds the missing actor or the missing failure scenario. A free-form description tends to cover
+      only the happy path of the actor the client thinks about first.

@@ -1,0 +1,7 @@
+id: s01-introduction
+course: "Software Architecture & Design of Modern Large Scale Systems"
+title: "Introduction"
+notes: "Software Architecture & Design of Modern Large Scale Systems / Introduction"   # the page in notion-mirror
+lectures:
+  - {id: l01-introduction-to-software-architecture, number: 1, title: "Introduction to Software Architecture"}
+  - {id: l02-download-the-course-workbook, number: 2, title: "Download the Course Workbook"}

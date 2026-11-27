@@ -1,0 +1,11 @@
+id: s08-event-streams
+course: "Software Architecture & Design of Modern Large Scale Systems"
+title: "Strategies for Processing Infinite Streams of Events"
+notes: "Software Architecture & Design of Modern Large Scale Systems / Strategies for Processing Infinite Streams of Events"   # the page in notion-mirror
+lectures:
+  - {id: l38-introduction-to-event-stream-processing-and-tumbling, number: 38, title: "Introduction to Event-Stream Processing and Tumbling Window Strategy"}
+  - {id: l39-hopping-window-event-stream-processing-strategy, number: 39, title: "Hopping Window Event-Stream Processing Strategy"}
+  - {id: l40-sliding-window-event-stream-processing-strategy, number: 40, title: "Sliding Window Event-Stream Processing Strategy"}
+  - {id: l41-session-window-event-stream-processing-strategy, number: 41, title: "Session Window Event-Stream Processing Strategy"}
+  - {id: l42-time-in-stream-processing-and-handling-late, number: 42, title: "Time in Stream Processing and Handling Late Arrival of Events"}
+  - {id: l43-event-stream-processing-technologies, number: 43, title: "Event Stream Processing Technologies"}

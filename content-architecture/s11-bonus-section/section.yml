@@ -1,0 +1,6 @@
+id: s11-bonus-section
+course: "Software Architecture & Design of Modern Large Scale Systems"
+title: "Bonus Section"
+notes: "Software Architecture & Design of Modern Large Scale Systems / Bonus Section"   # the page in notion-mirror
+lectures:
+  - {id: l53-bonus-lecture-keep-learning, number: 53, title: "Bonus Lecture - Keep Learning"}

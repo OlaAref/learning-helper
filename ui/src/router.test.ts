@@ -13,5 +13,7 @@ describe('areaOf', () => {
     expect(areaOf('#/notion/page/abc')).toBe('notion')
     expect(areaOf('#/db')).toBe('db')
     expect(areaOf('#/db/task/acid/l10/t1')).toBe('db')
+    expect(areaOf('#/arch')).toBe('arch')
+    expect(areaOf('#/arch/lecture/s03/l08')).toBe('arch')
   })
 })

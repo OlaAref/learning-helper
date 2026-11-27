@@ -25,7 +25,7 @@ import org.junit.jupiter.api.TestFactory;
  */
 class SolutionsVerificationTest {
   private static final LabProperties PROPS = new LabProperties(
-      "../../content",
+      "content",
       "target/test-progress.yml",
       500,
       Map.of(
@@ -50,7 +50,7 @@ class SolutionsVerificationTest {
   @TestFactory
   Stream<DynamicTest> referenceSolutionsPassTheirChecks() {
     Assumptions.assumeTrue(reachable(PROPS.targets().get("main")), "PostgreSQL is not running: docker compose up -d");
-    ContentRepository content = new ContentRepository(Path.of(PROPS.contentDir()));
+    ContentRepository content = new ContentRepository(PROPS.contentPath());
     LabService labs = new LabService(PROPS);
     boolean crashUp = reachable(PROPS.targets().get("crash"));
     List<DynamicTest> tests = new ArrayList<>();

@@ -4,10 +4,12 @@ import { useTheme } from './shared/theme'
 import Home from './home/Home'
 import NotionApp from './notion/NotionApp'
 import DbLabApp from './dblab/DbLabApp'
+import ArchApp from './arch/ArchApp'
 
 // Each project keeps its own cache, so refreshing one never refetches the other's service.
 const notionQueries = new QueryClient()
 const dbLabQueries = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFocus: false, retry: false } } })
+const archQueries = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFocus: false, retry: false } } })
 
 export default function App() {
   const [theme, toggleTheme] = useTheme()
@@ -24,6 +26,13 @@ export default function App() {
     return (
       <QueryClientProvider client={dbLabQueries}>
         <DbLabApp theme={theme} onToggleTheme={toggleTheme} />
+      </QueryClientProvider>
+    )
+  }
+  if (area === 'arch') {
+    return (
+      <QueryClientProvider client={archQueries}>
+        <ArchApp theme={theme} onToggleTheme={toggleTheme} />
       </QueryClientProvider>
     )
   }

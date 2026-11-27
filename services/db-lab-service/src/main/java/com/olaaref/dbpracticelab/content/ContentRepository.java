@@ -35,7 +35,7 @@ public class ContentRepository {
 
   @Autowired
   public ContentRepository(LabProperties props) {
-    this(Path.of(props.contentDir()));
+    this(props.contentPath());
   }
 
   public ContentRepository(Path root) {

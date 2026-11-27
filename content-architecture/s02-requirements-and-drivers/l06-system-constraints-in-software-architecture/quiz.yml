@@ -1,0 +1,85 @@
+questions:
+  - id: q1
+    prompt: |
+      Which definition of a **system constraint** matches the lecture?
+    options:
+      - "A decision that was already fully or partially made for us, which restricts our degrees of freedom"
+      - "A measurable property of the system such as latency"
+      - "A feature the user can invoke"
+      - "A bug that limits the system"
+    answer: 0
+    explanation: |
+      Because constraints are usually non-negotiable they give the architecture a solid starting point, which is why they
+      are sometimes called its pillars. They can make the job easier, not only harder.
+  - id: q2
+    prompt: |
+      What are the three types of constraints, classified by source?
+    options:
+      - "Functional, non-functional and temporal"
+      - "Frontend, backend and database"
+      - "Technical, business and legal"
+      - "Hard, soft and optional"
+    answer: 2
+    explanation: |
+      Technical (hardware, vendor, language, platform), business (budget, deadline, third parties) and legal (laws and
+      regulations such as HIPAA and GDPR).
+  - id: q3
+    prompt: |
+      The company runs everything in its own data centres for security and cost reasons. Which architectural paradigms become unavailable or very hard?
+    options:
+      - "None: technical constraints belong only to implementation"
+      - "Any client-server architecture"
+      - "Cloud-based paradigms such as autoscaling or functions as a service, because we would have to build non-trivial infrastructure ourselves"
+      - "Relational databases"
+    answer: 2
+    explanation: |
+      The lecture's point: technical constraints look like implementation details, but in practice they restrict
+      architectural options. The same holds for having to support old browsers or low-end devices.
+  - id: q4
+    prompt: |
+      A health-records system is offered in the United States and the European Union. Which constraint set applies?
+    options:
+      - "HIPAA for medical information in the US (access and storage security) and GDPR in the EU (what data is collected, shared and for how long it is kept)"
+      - "Neither: laws apply to the company, not to the architecture"
+      - "GDPR only, everywhere"
+      - "HIPAA only, everywhere"
+    answer: 0
+    explanation: |
+      Regulations depend on the country and the industry, and they affect the architecture: who can access data, how it is
+      stored and how long it is retained.
+  - id: q5
+    prompt: |
+      A tight deadline arrives from the business team. What is the first consideration the lecture recommends?
+    options:
+      - "Accept it silently; constraints are never negotiable"
+      - "Distinguish real constraints from self-imposed ones: laws are rarely negotiable, but deadlines and budget may be moved, and a vendor lock-in may be a chance to explore better options"
+      - "Remove it and design without it"
+      - "Turn it into a quality attribute"
+    answer: 1
+    explanation: |
+      Once we accept a constraint it is very hard to back away. If it turns out not to have been real, the architecture
+      built around it may no longer make sense.
+  - id: q6
+    prompt: |
+      You must use a specific third-party payment provider. Which design choice follows the second consideration (leave room to move away from constraints)?
+    options:
+      - "Call the provider's SDK from every module so developers find it quickly"
+      - "Copy the provider's data model into the whole system"
+      - "Pick the provider's cloud for all components"
+      - "Isolate the provider behind your own interface or adapter so replacing it later is a minimal change"
+    answer: 3
+    explanation: |
+      Loose coupling to a constrained technology or service is the key. When the constraint disappears, only the adapter
+      changes instead of the whole system.
+  - id: q7
+    prompt: |
+      Predict: a team treats "we use Oracle" as a hard constraint and builds Oracle-specific features across the whole code base. Later they learn it was only a habit of the previous team and nothing binds them. What is the likely outcome?
+    options:
+      - "Nothing; the code works anyway"
+      - "Switching is cheap because the database is a plug-in"
+      - "The architecture is tightly coupled to a choice that was never real, so changing it means major rework and the overall architecture may stop making sense"
+      - "The legal team fixes it"
+    answer: 2
+    explanation: |
+      This combines both considerations: verify that a constraint is real before accepting it, and even then keep the
+      system decoupled from it.

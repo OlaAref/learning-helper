@@ -1,0 +1,13 @@
+id: api-review
+title: Review your API design
+kind: checklist
+difficulty: medium
+statement: Design the API for a small service on paper, then tick what your design really covers.
+passMark: 3
+items:
+  - {id: c1, text: "Resources are nouns and methods map to the right HTTP verbs"}
+  - {id: c2, text: "List endpoints are paginated"}
+  - {id: c3, text: "Retried writes are safe (idempotent or keyed)"}
+  - {id: c4, text: "The API is versioned"}
+explanation: |
+  Three of the four is a solid first design.

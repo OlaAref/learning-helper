@@ -1,0 +1,14 @@
+id: downtime-budget
+title: Downtime budget
+kind: calc
+difficulty: easy
+statement: |
+  A year has 365 days. How much downtime per year does each availability target allow?
+hints:
+  - "Downtime fraction = 1 - availability."
+  - "Minutes per year = 365 * 24 * 60."
+parts:
+  - {id: p1, label: "99.9% availability", unit: minutes per year, answer: 525.6}
+  - {id: p2, label: "99.99% availability", unit: minutes per year, answer: 52.56}
+explanation: |
+  A year is 525,600 minutes. At 99.9% you may lose 0.1% of it, at 99.99% only 0.01%.

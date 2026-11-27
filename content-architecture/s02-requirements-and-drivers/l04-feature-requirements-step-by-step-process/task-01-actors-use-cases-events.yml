@@ -1,0 +1,25 @@
+id: actors-use-cases-events
+title: Actors, use cases and flow events
+kind: classify
+difficulty: easy
+statement: |
+  In the hitchhiking service, sort each item into one of the three building blocks of the step-by-step process:
+  an **actor**, a **use case** (a scenario achieving a goal), or a **flow event** (one interaction inside a use case,
+  which later becomes an API call).
+hints:
+  - "A flow event is one message between an actor and the system, usually carrying data."
+  - "A use case is a whole scenario with a goal, including the unhappy ones."
+categories: ["Actor", "Use case", "Flow event (becomes an API call)"]
+items:
+  - {id: i1, text: "Driver", category: "Actor"}
+  - {id: i2, text: "Rider", category: "Actor"}
+  - {id: i3, text: "A new driver registers with the service", category: "Use case"}
+  - {id: i4, text: "A rider fails to find a driver willing to pick them up", category: "Use case"}
+  - {id: i5, text: "Rider sends origin and destination to the system", category: "Flow event (becomes an API call)"}
+  - {id: i6, text: "System notifies rider and driver that a match was found", category: "Flow event (becomes an API call)"}
+  - {id: i7, text: "A rider and a driver are matched, the ride is completed and paid", category: "Use case"}
+  - {id: i8, text: "Driver sends a message that the ride is finished", category: "Flow event (becomes an API call)"}
+explanation: |
+  Actors are the users of the system (here only two). Each use case is a scenario in which an actor uses the system,
+  including failure scenarios. Each interaction inside a use case is one message, and the lecture's side benefit is that
+  every such message is an API call with the data as its arguments.

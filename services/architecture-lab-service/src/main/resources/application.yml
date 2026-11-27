@@ -1,0 +1,19 @@
+spring.application.name: architecture-lab-service
+server:
+  address: 127.0.0.1
+  port: 8083
+spring:
+  threads:
+    virtual:
+      enabled: true
+lab:
+  content-dir: content-architecture   # found by searching up from the working directory
+  progress-file: data/architecture-lab/progress.yml   # relative to the repository root
+logging:
+  level:
+    root: INFO
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

@@ -1,0 +1,19 @@
+id: availability-budget
+title: What does an availability target allow?
+kind: calc
+difficulty: medium
+statement: |
+  Availability targets look similar but allow very different downtime. Use a 365-day year (525,600 minutes) and a
+  30-day month (43,200 minutes). Planned maintenance counts as downtime.
+hints:
+  - "Allowed downtime = (1 - availability) x period."
+  - "For the last part, availability = 1 - downtime / period, written as a percentage."
+parts:
+  - {id: p1, label: "Allowed downtime per year at 99.99% availability", unit: minutes, answer: 52.56, tolerance: 0.01}
+  - {id: p2, label: "Allowed downtime per 30-day month at 99.95% availability", unit: minutes, answer: 21.6, tolerance: 0.01}
+  - {id: p3, label: "Availability of a system that has one 30-minute planned maintenance window every week (52 per year) and nothing else", unit: "% per year", answer: 99.7032, tolerance: 0.0005}
+explanation: |
+  99.99% of 525,600 minutes leaves 52.56 minutes; 99.95% of 43,200 leaves 21.6 minutes. Weekly maintenance of 30 minutes
+  is 1,560 minutes a year, so even with zero failures availability is 1 - 1,560 / 525,600 = 99.7032%. This is why the
+  lecture treats "100% availability" as unfeasible: upgrades alone break it, and why a 99.99% target forces
+  zero-downtime deployments.

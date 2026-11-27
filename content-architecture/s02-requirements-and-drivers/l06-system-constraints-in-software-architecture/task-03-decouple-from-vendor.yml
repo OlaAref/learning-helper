@@ -1,0 +1,41 @@
+id: decouple-from-vendor
+title: Live with a mandated vendor without coupling to it
+kind: graph
+difficulty: medium
+statement: |
+  The business requires a specific third-party payment provider. Build a diagram of how clients reach the provider so
+  that the constraint is respected **and** the system can move to another provider later with a minimal change.
+hints:
+  - "Which single component should know the provider's API?"
+  - "Application code should talk to your own component, not to the vendor."
+components:
+  - {id: client, label: Client}
+  - {id: app, label: App server}
+  - {id: adapter, label: Payment adapter}
+  - {id: provider, label: Third-party payment provider}
+  - {id: db, label: Database}
+rules:
+  - {type: has, component: app, min: 1, description: "At least one app server"}
+  - {type: has, component: adapter, min: 1, max: 1, description: "Exactly one payment adapter owns the provider integration"}
+  - {type: edge, from: client, to: app, description: "Clients talk to the app server"}
+  - {type: edge, from: app, to: adapter, description: "The app server calls the payment adapter"}
+  - {type: edge, from: adapter, to: provider, description: "Only the adapter calls the payment provider"}
+  - {type: no-edge, from: app, to: provider, description: "The app server never calls the provider directly"}
+  - {type: no-edge, from: client, to: provider, description: "Clients never call the provider directly"}
+solution:
+  nodes:
+    - {id: n1, type: client}
+    - {id: n2, type: app}
+    - {id: n3, type: adapter}
+    - {id: n4, type: provider}
+    - {id: n5, type: db}
+  edges:
+    - {from: n1, to: n2}
+    - {from: n2, to: n3}
+    - {from: n3, to: n4}
+    - {from: n2, to: n5}
+explanation: |
+  The constraint (use this provider) is respected, but only the adapter knows its API and data model. If the business
+  later allows another provider, you replace the adapter instead of re-architecting the system. This is the lecture's
+  second consideration: leave enough room in the architecture to move away from constraints. A database is in the palette
+  as an optional distractor.

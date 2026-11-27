@@ -36,8 +36,8 @@
 .chip{display:inline-flex;align-items:center;font-size:12px;font-weight:500;padding:4px 10px;border-radius:99px}
 .chip.ok{background:var(--okBg);color:var(--okFg)} .chip.warn{background:var(--warnBg);color:var(--warnFg)}
 
-.pagewrap{display:flex;flex-wrap:wrap;flex:1}
-.article{flex:3 1 480px;min-width:0;padding:40px 56px;max-width:900px}
+.pagewrap{display:flex;flex-wrap:nowrap;flex:1;min-width:0}
+.article{flex:1 1 0;min-width:0;padding:40px 56px}
 .titleinput{width:100%;border:0;background:transparent;font-size:40px;line-height:1.15;font-weight:700;letter-spacing:-.02em;padding:0;margin:0 0 8px}
 .metaline{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:24px}
 .tabs{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);margin-bottom:20px;padding-bottom:8px}
@@ -55,7 +55,7 @@
 .kidgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .kid{display:flex;align-items:center;gap:10px;text-align:left;padding:14px 16px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:14px;font-weight:500;min-height:44px}
 .kid svg{color:var(--muted);flex:none}
-.localpanel{flex:1 1 320px;max-width:400px;border-left:1px solid var(--line);background:var(--panel);padding:24px;display:flex;flex-direction:column;gap:16px}
+.localpanel{flex:none;width:360px;border-left:1px solid var(--line);background:var(--panel);padding:24px;display:flex;flex-direction:column;gap:16px}
 .pathbox{font-size:12px;line-height:1.5;word-break:break-all;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--ink2)}
 
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
@@ -69,5 +69,5 @@
 .settings dt{color:var(--muted);font-size:13px} .settings dd{margin:0;font-size:13px;font-weight:500;text-align:right;word-break:break-all}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:13px;max-width:80vw;z-index:20}
 
-@media (max-width:900px){.sidebar{display:none}.article{padding:24px}.localpanel{max-width:none;border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:900px){.sidebar{display:none}.pagewrap{flex-wrap:wrap}.article{padding:24px;flex-basis:100%}.localpanel{width:auto;flex:1 1 100%;max-width:none;border-left:0;border-top:1px solid var(--line)}}
 }

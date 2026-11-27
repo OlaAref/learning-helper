@@ -1,0 +1,5 @@
+id: s01-sample
+course: Sample course
+title: Sample section
+lectures:
+  - {id: l01-sample, number: 1, title: "Sample lecture"}

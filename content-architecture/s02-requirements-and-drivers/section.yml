@@ -1,0 +1,10 @@
+id: s02-requirements-and-drivers
+course: "Software Architecture & Design of Modern Large Scale Systems"
+title: "System Requirements & Architectural Drivers"
+notes: "Software Architecture & Design of Modern Large Scale Systems / System Requirements & Architectural Drivers"   # the page in notion-mirror
+lectures:
+  - {id: l03-introduction-to-system-design-and-architectural-drivers, number: 3, title: "Introduction to System Design & Architectural Drivers"}
+  - {id: l04-feature-requirements-step-by-step-process, number: 4, title: "Feature Requirements - Step by Step Process"}
+  - {id: l05-system-quality-attributes-requirements, number: 5, title: "System Quality Attributes Requirements"}
+  - {id: l06-system-constraints-in-software-architecture, number: 6, title: "System Constraints in Software Architecture"}
+  - {id: l07-additional-resources-for-becoming-a-software-architect, number: 7, title: "Additional Resources for Becoming a Software Architect"}

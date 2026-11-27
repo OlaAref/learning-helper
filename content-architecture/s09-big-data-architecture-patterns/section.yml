@@ -1,0 +1,8 @@
+id: s09-big-data-architecture-patterns
+course: "Software Architecture & Design of Modern Large Scale Systems"
+title: "Big Data Architecture Patterns"
+notes: "Software Architecture & Design of Modern Large Scale Systems / Big Data Architecture Patterns"   # the page in notion-mirror
+lectures:
+  - {id: l44-introduction-to-big-data, number: 44, title: "Introduction to Big Data"}
+  - {id: l45-big-data-processing-strategies, number: 45, title: "Big Data Processing Strategies"}
+  - {id: l46-lambda-architecture, number: 46, title: "Lambda Architecture"}

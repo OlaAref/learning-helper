@@ -1,0 +1,24 @@
+id: sequence-diagram
+title: Draw a sequence diagram for an online store checkout
+kind: checklist
+difficulty: medium
+statement: |
+  Apply the three steps to an **online store**. On paper: (1) list the actors, (2) list at least five use cases including
+  one failure case, (3) expand the use case "customer pays for the cart successfully" into a sequence diagram.
+  Then tick what your work really contains.
+hints:
+  - "Remember the notation: entities are vertical lines, time goes top to bottom, responses are dashed arrows."
+  - "Do not forget the actors that are not customers, such as a payment provider or a warehouse."
+  - "Next to every arrow, write the data it carries: that list is your future API."
+passMark: 5
+items:
+  - {id: c1, text: "I identified every actor (customer, plus others such as warehouse staff or admin)"}
+  - {id: c2, text: "I listed at least five use cases"}
+  - {id: c3, text: "At least one of my use cases is a failure case (for example the payment is declined)"}
+  - {id: c4, text: "My sequence diagram has one vertical line per entity and time flows top to bottom"}
+  - {id: c5, text: "Calls are solid arrows and responses are dashed arrows"}
+  - {id: c6, text: "I noted the data carried by each message"}
+  - {id: c7, text: "I turned the messages into a first list of API calls with their arguments"}
+explanation: |
+  Five of seven means you have the method: actors, then use cases (including unhappy ones), then a flow of events with
+  data. The API list you derived in the last item is what the later API-design lectures build on.

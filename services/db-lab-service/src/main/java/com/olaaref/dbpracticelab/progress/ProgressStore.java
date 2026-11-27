@@ -28,7 +28,7 @@ public class ProgressStore {
 
   @Autowired
   public ProgressStore(LabProperties props) {
-    this(Path.of(props.progressFile()));
+    this(props.progressPath());
   }
 
   public ProgressStore(Path file) {

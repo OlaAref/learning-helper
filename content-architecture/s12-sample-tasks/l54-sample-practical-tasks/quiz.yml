@@ -1,0 +1,6 @@
+questions:
+  - id: q1
+    prompt: Which quality attribute is about handling more load by adding resources?
+    options: ["Availability", "Scalability", "Durability"]
+    answer: 1
+    explanation: Scalability is the ability to handle growth by adding resources.

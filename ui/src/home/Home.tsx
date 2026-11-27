@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import type { Theme } from '../shared/theme'
-import { ArrowIcon, BigSyncIcon, DatabaseIcon, GridIcon, MoonIcon, SunIcon } from '../shared/Icons'
+import { ArrowIcon, BigSyncIcon, DatabaseIcon, GridIcon, LayersIcon, MoonIcon, SunIcon } from '../shared/Icons'
 import { fetchServices, type ServiceStatus } from './api'
 
 type Project = {
@@ -30,6 +30,15 @@ const PROJECTS: Project[] = [
       'Quizzes and hands-on tasks for each lecture of Fundamentals of Database Engineering, checked against a throwaway PostgreSQL database.',
     screens: ['Overview', 'Lecture + quiz', 'Concurrency task', 'Crash task'],
     icon: <DatabaseIcon />,
+  },
+  {
+    id: 'arch',
+    href: '#/arch',
+    name: 'Architecture Lab',
+    description:
+      'Quizzes and practical tasks for each lecture of Software Architecture & Design of Modern Large Scale Systems.',
+    screens: ['Overview', 'Lecture + quiz'],
+    icon: <LayersIcon />,
   },
 ]
 

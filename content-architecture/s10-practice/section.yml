@@ -1,0 +1,11 @@
+id: s10-practice
+course: "Software Architecture & Design of Modern Large Scale Systems"
+title: "Software Architecture & System Design Practice"
+notes: "Software Architecture & Design of Modern Large Scale Systems / Software Architecture & System Design Practice"   # the page in notion-mirror
+lectures:
+  - {id: l47-design-a-highly-scalable-discussion-forum-1, number: 47, title: "Design a Highly Scalable Discussion Forum 1 - Requirements & API"}
+  - {id: l48-design-a-highly-scalable-discussion-forum-2, number: 48, title: "Design a Highly Scalable Discussion Forum 2 - Functional Architecture Diagram"}
+  - {id: l49-design-a-highly-scalable-discussion-forum-3, number: 49, title: "Design a Highly Scalable Discussion Forum 3 - Final Software Architecture"}
+  - {id: l50-design-an-e-commerce-marketplace-platform-1, number: 50, title: "Design an E-Commerce Marketplace Platform 1 - Requirements & Sequence Diagram"}
+  - {id: l51-design-an-e-commerce-marketplace-platform-2, number: 51, title: "Design an E-Commerce Marketplace Platform 2 - Functional Diagram"}
+  - {id: l52-design-an-e-commerce-marketplace-platform-3, number: 52, title: "Design an E-Commerce Marketplace Platform 3 - Final Software Architecture"}

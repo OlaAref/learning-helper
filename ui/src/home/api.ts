@@ -1,4 +1,4 @@
-export type ServiceStatus = { id: 'notion' | 'db'; name: string; up: boolean }
+export type ServiceStatus = { id: 'notion' | 'db' | 'arch'; name: string; up: boolean }
 
 /** Asks the gateway which services are running. Null means the gateway itself did not answer. */
 export async function fetchServices(): Promise<ServiceStatus[] | null> {

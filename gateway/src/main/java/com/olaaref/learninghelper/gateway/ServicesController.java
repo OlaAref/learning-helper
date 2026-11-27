@@ -25,7 +25,8 @@ public class ServicesController {
     public List<ServiceStatus> services() {
         return List.of(
                 new ServiceStatus("notion", "Notion Sync", isUp(services.notion().url())),
-                new ServiceStatus("db", "DB Practice Lab", isUp(services.dbLab().url())));
+                new ServiceStatus("db", "DB Practice Lab", isUp(services.dbLab().url())),
+                new ServiceStatus("arch", "Architecture Lab", isUp(services.architectureLab().url())));
     }
 
     private boolean isUp(String baseUrl) {

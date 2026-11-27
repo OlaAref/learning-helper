@@ -1,0 +1,9 @@
+id: s04-api-design
+course: "Software Architecture & Design of Modern Large Scale Systems"
+title: "API Design"
+notes: "Software Architecture & Design of Modern Large Scale Systems / API Design"   # the page in notion-mirror
+lectures:
+  - {id: l14-introduction-to-api-design-for-software-architects, number: 14, title: "Introduction to API Design for Software Architects"}
+  - {id: l15-rpc, number: 15, title: "RPC"}
+  - {id: l16-popular-rpc-frameworks-and-technologies, number: 16, title: "Popular RPC Frameworks and Technologies"}
+  - {id: l17-rest-api, number: 17, title: "REST API"}

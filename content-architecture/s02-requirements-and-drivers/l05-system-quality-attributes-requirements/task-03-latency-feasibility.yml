@@ -1,0 +1,22 @@
+id: latency-feasibility
+title: Is this latency requirement feasible?
+kind: calc
+difficulty: medium
+statement: |
+  A client in South America needs pages to load in under **500 ms**. Your data centre is in US East and the network
+  round trip time (RTT) is **180 ms**. Use this simplified model of opening one HTTPS page on a new connection:
+  one RTT for DNS, one for the TCP handshake, one for the TLS 1.3 handshake and one for the HTTP request and the first
+  response. Ignore server processing time, further assets and any caching.
+hints:
+  - "Minimum time = number of sequential round trips x RTT."
+  - "TLS 1.2 needs one more round trip than TLS 1.3 in the handshake."
+  - "For the last part, divide the target by the number of round trips."
+parts:
+  - {id: p1, label: "Minimum page load time with TLS 1.3", unit: ms, answer: 720, tolerance: 0.01}
+  - {id: p2, label: "Minimum page load time if the server only supports TLS 1.2 (one extra round trip)", unit: ms, answer: 900, tolerance: 0.01}
+  - {id: p3, label: "Largest RTT at which the 500 ms target could still be met with TLS 1.3", unit: ms, answer: 125, tolerance: 0.01}
+explanation: |
+  4 x 180 = 720 ms and 5 x 180 = 900 ms, both already above 500 ms before the server does any work. The target holds only
+  if RTT is at most 500 / 4 = 125 ms. This is the lecture's feasibility point: no code can beat the network, so call the
+  requirement out early and change something real (a data centre or CDN closer to users, fewer round trips) or change the target.
+  The round-trip count is a teaching model; real browsers can reuse connections and sessions.

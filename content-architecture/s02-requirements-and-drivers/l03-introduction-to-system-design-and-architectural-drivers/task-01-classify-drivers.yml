@@ -1,0 +1,26 @@
+id: classify-drivers
+title: Sort the hitchhiking requirements into architectural drivers
+kind: classify
+difficulty: easy
+statement: |
+  You are designing the hitchhiking service from the lecture: riders join drivers who are already driving a route and
+  pay a fee. Put every statement into the architectural driver it belongs to.
+hints:
+  - "Ask: does it say what the system does, how well it does it, or what limits our choices before we start?"
+  - "Numbers like latency or uptime describe how well; deadlines, budgets, mandated vendors and laws limit choices."
+categories: ["Feature", "Quality attribute", "Constraint"]
+items:
+  - {id: i1, text: "When a rider logs in to the mobile app, the app shows a map of drivers within 5 miles", category: "Feature"}
+  - {id: i2, text: "The match between a rider and a driver is found in under 2 seconds for 99% of requests", category: "Quality attribute"}
+  - {id: i3, text: "The first version must launch in 4 months", category: "Constraint"}
+  - {id: i4, text: "When a ride ends, the system charges the rider and credits the driver minus a service fee", category: "Feature"}
+  - {id: i5, text: "The service must stay available at least 99.9% of the time", category: "Quality attribute"}
+  - {id: i6, text: "Payments must go through the company's existing third-party billing provider", category: "Constraint"}
+  - {id: i7, text: "Developers must be able to deploy a new version twice a week", category: "Quality attribute"}
+  - {id: i8, text: "A rider can rate the driver after a completed ride", category: "Feature"}
+  - {id: i9, text: "The system may only be run by a team of three engineers", category: "Constraint"}
+explanation: |
+  Features describe behaviour as a black box (input or event, then outcome). Quality attributes are measurable properties
+  of the system or of a feature (speed, uptime, deployability), and they are what really separates architectures.
+  Constraints are decisions already made for us (deadline, mandated vendor, team size). Note that the deployability item
+  is a quality attribute for the development team, a stakeholder that is not the client.

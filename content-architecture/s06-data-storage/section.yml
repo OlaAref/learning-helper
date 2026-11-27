@@ -1,0 +1,13 @@
+id: s06-data-storage
+course: "Software Architecture & Design of Modern Large Scale Systems"
+title: "Data Storage at Global Scale"
+notes: "Software Architecture & Design of Modern Large Scale Systems / Data Storage at Global Scale"   # the page in notion-mirror
+lectures:
+  - {id: l26-relational-databases-and-acid-transactions, number: 26, title: "Relational Databases & ACID Transactions"}
+  - {id: l27-acid-transactions, number: 27, title: "ACID Transactions"}
+  - {id: l28-non-relational-databases, number: 28, title: "Non-Relational Databases"}
+  - {id: l29-non-relational-databases-solutions, number: 29, title: "Non-Relational Databases - Solutions"}
+  - {id: l30-techniques-to-improve-performance-availability-and-scalability, number: 30, title: "Techniques to Improve Performance, Availability & Scalability Of Databases"}
+  - {id: l31-brewers-cap-theorem, number: 31, title: "Brewer’s (CAP) Theorem"}
+  - {id: l32-scalable-unstructured-data-storage, number: 32, title: "Scalable Unstructured Data Storage"}
+  - {id: l33-scalable-unstructured-data-storage-cloud-and-open, number: 33, title: "Scalable Unstructured Data Storage - Cloud and Open Source Solutions"}

@@ -1,0 +1,86 @@
+questions:
+  - id: q1
+    prompt: |
+      According to the lecture, why are large systems most often redesigned?
+    options:
+      - "The system is functionally deficient or needs new features"
+      - "The existing structure is not fast enough, does not scale to more users or data, or is hard to develop, maintain or secure, and the redesigned system often offers the same functionality"
+      - "The programming language is out of fashion"
+      - "The client changed the colour scheme"
+    answer: 1
+    explanation: |
+      Quality problems, not missing features, drive most big redesigns. That is why the right quality attributes must be
+      chosen up front.
+  - id: q2
+    prompt: |
+      "The search results page must show the product list within 300 ms for 95% of requests." In terms of the lecture, what is this?
+    options:
+      - "A functional requirement only"
+      - "A constraint"
+      - "A quality attribute (performance) that measures how well a functional requirement is delivered"
+      - "An unfeasible requirement"
+    answer: 2
+    explanation: |
+      The functional requirement is "the user clicks search and gets a list of products". The quality attribute says how
+      fast, which is the performance dimension. Because it has a number and a percentile it is also measurable and testable.
+  - id: q3
+    prompt: |
+      Which of these is a **measurable and testable** quality requirement?
+    options:
+      - "The purchase confirmation must appear quickly"
+      - "The shop should be very reliable"
+      - "The system must be user friendly and modern"
+      - "The shop must be available at least 99.9% of the time, measured monthly"
+    answer: 3
+    explanation: |
+      If we cannot measure what "quickly" means we cannot know whether 800 ms is good or bad. A number, a unit and a
+      measurement window turn the requirement into something we can verify.
+  - id: q4
+    prompt: |
+      Why can no single architecture provide **all** quality attributes?
+    options:
+      - "Because architects are not skilled enough"
+      - "Because some qualities contradict each other (for example fast login versus strong security), so architects must prioritise and trade off"
+      - "Because quality attributes are random"
+      - "Because only cloud systems have quality attributes"
+    answer: 1
+    explanation: |
+      If a design delivered everything, everyone would use it and the architect's job would not exist. The lecture's
+      example: a one-second login conflicts with typing a password and protecting it with TLS, which add work and round trips.
+  - id: q5
+    prompt: |
+      A client in South America requires page loads under 50 ms, but your closest data centre is in US East with a network round trip far above that. HTTP page loads also need several round trips. What is the right response?
+    options:
+      - "Accept it and promise it in the contract"
+      - "Call it out early as unfeasible and renegotiate, possibly with domain experts, instead of promising what the system cannot deliver"
+      - "Ignore it until testing"
+      - "Rewrite the system in a faster language"
+    answer: 1
+    explanation: |
+      Feasibility is the third consideration. Physics (network latency, bandwidth) cannot be fixed with code. Other
+      unfeasible examples in the lecture: 100% availability, full protection against hackers, unreasonable storage growth.
+  - id: q6
+    prompt: |
+      "The development team can deploy a new version at least twice a week." Who is this quality attribute for, and which dimension is it?
+    options:
+      - "The end users; performance"
+      - "The development team, a stakeholder besides the client; deployability"
+      - "Nobody: only clients can have quality attributes"
+      - "The legal team; compliance"
+    answer: 1
+    explanation: |
+      Quality attributes must satisfy all stakeholders, not only the paying client. Deployability, maintainability and
+      testability are typical examples that serve engineers and operators.
+  - id: q7
+    prompt: |
+      Predict: a team promises "100% availability" and also needs weekly planned maintenance windows of 30 minutes. What happens?
+    options:
+      - "Both can be met by buying bigger servers"
+      - "The two cannot both hold: any downtime, planned or not, breaks 100%, so the requirement is unfeasible as stated"
+      - "Planned downtime does not count against availability"
+      - "100% is achieved if there are no crashes"
+    answer: 1
+    explanation: |
+      Hardware fails, networks partition and upgrades need restarts. A requirement of 100% means the system can never be
+      taken down, even for upgrades. Use a measurable figure such as 99.99% and design for it. (The next task has you
+      compute what 30 minutes a week costs.)

@@ -1,0 +1,23 @@
+id: measurable-or-vague
+title: Measurable or vague?
+kind: classify
+difficulty: easy
+statement: |
+  A quality attribute must be **measurable and testable**: someone must be able to run a test and say pass or fail.
+  Sort these requirements for an online store.
+hints:
+  - "Look for a number, a unit and a condition (percentile, window, load)."
+  - "Words like fast, reliable, secure or modern need a measurable definition first."
+categories: ["Measurable and testable", "Too vague to test"]
+items:
+  - {id: i1, text: "Search results appear within 300 ms for 95% of requests at 1,000 requests per second", category: "Measurable and testable"}
+  - {id: i2, text: "The checkout page must be fast", category: "Too vague to test"}
+  - {id: i3, text: "The store is available 99.9% of each calendar month", category: "Measurable and testable"}
+  - {id: i4, text: "The system should be highly scalable", category: "Too vague to test"}
+  - {id: i5, text: "A new version can be deployed to production at least twice a week", category: "Measurable and testable"}
+  - {id: i6, text: "The system must be secure", category: "Too vague to test"}
+  - {id: i7, text: "After a crash no confirmed order is lost (zero lost orders in the failure test suite)", category: "Measurable and testable"}
+explanation: |
+  Measurable requirements name a metric, a target and the conditions. Vague ones cannot be proven or disproven, so the
+  team can never know whether the architecture meets them. Rewrite each vague item before designing: for example "fast"
+  becomes a latency percentile at a given load.

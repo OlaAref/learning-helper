@@ -6,6 +6,8 @@ services:                        # where each microservice listens
     url: http://127.0.0.1:8081
   db-lab:
     url: http://127.0.0.1:8082
+  architecture-lab:
+    url: http://127.0.0.1:8083
 spring:
   application:
     name: gateway
@@ -35,6 +37,13 @@ spring:
                 - Path=/api/db/**
               filters:
                 - RewritePath=/api/db/?(?<rest>.*), /api/$\{rest}
+            # /api/arch/overview -> architecture-lab-service /api/overview
+            - id: architecture-lab-service
+              uri: ${services.architecture-lab.url}
+              predicates:
+                - Path=/api/arch/**
+              filters:
+                - RewritePath=/api/arch/?(?<rest>.*), /api/$\{rest}
 logging:
   level:
     root: INFO

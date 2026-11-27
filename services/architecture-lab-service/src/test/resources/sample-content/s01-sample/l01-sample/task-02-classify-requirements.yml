@@ -1,0 +1,13 @@
+id: classify-requirements
+title: Classify the requirements
+kind: classify
+difficulty: easy
+statement: Put each statement into the right requirement type.
+categories: ["Functional requirement", "Quality attribute", "Constraint"]
+items:
+  - {id: i1, text: "Users can upload a profile photo", category: "Functional requirement"}
+  - {id: i2, text: "95% of searches return in under 200 ms", category: "Quality attribute"}
+  - {id: i3, text: "The system must run on the existing on-premise cluster", category: "Constraint"}
+  - {id: i4, text: "The system survives the loss of one data center", category: "Quality attribute"}
+explanation: |
+  Functional requirements say what the system does, quality attributes say how well, constraints limit the solution space.

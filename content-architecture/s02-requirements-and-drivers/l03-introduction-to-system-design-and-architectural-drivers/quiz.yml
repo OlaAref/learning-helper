@@ -1,0 +1,74 @@
+questions:
+  - id: q1
+    prompt: |
+      A product manager asks you to "design a hitchhiking service". Why is asking questions such as "real time or booked in advance?" or "do payments go through our system?" **part of the solution** and not just preparation?
+    options:
+      - "Clients always know the exact answers, so asking only saves time"
+      - "The client often knows only the problem; the answers define what we build and shrink the space of possible designs"
+      - "Questions are only needed in interviews, never in real projects"
+      - "Answers to such questions never change the architecture"
+    answer: 1
+    explanation: |
+      The client usually knows the problem, not the solution. Turning a vague request into precise technical requirements
+      is design work: every answer removes a large part of the design space (real time vs booked rides, payments inside
+      or outside the system, mobile vs desktop).
+  - id: q2
+    prompt: |
+      Which requirement type **only describes behaviour** and does not by itself decide the architecture, because "any architecture can achieve any feature"?
+    options:
+      - "Features (functional requirements)"
+      - "Quality attributes (non-functional requirements)"
+      - "System constraints"
+    answer: 0
+    explanation: |
+      Features describe the system as a black box (input/event in, outcome out). Many architectures can deliver the same
+      feature. It is the quality attributes that separate the architectures, and constraints that narrow the choices.
+  - id: q3
+    prompt: |
+      "The first release must ship in four months and only three engineers are available." Which architectural driver is this?
+    options:
+      - "A feature"
+      - "A quality attribute"
+      - "A system constraint"
+      - "None: schedules are not architectural drivers"
+    answer: 2
+    explanation: |
+      Deadlines, budget and team size are constraints. They push the design toward choices you would not make with
+      unlimited time and people (for example a simpler structure that a small team can build and run).
+  - id: q4
+    prompt: |
+      A teammate says: "We are not building a bridge. Let's build something and fix it if the client dislikes it." What is the best answer for a **large scale system**?
+    options:
+      - "Correct: software is free to change, so requirements can be fixed later at no cost"
+      - "Correct, but only if the system has fewer than 10 users"
+      - "Wrong only because of hardware: engineering time is cheap"
+      - "Wrong: such projects take many engineers and months, may need hardware or licences bought upfront, carry contracts and deadlines, and a late or wrong delivery can damage the brand"
+    answer: 3
+    explanation: |
+      The jump from "rewrite a method until it is right" to "change a multi-team system overnight" is the point of the
+      lecture. Time, money, upfront purchases, contracts and reputation make late requirement changes expensive.
+  - id: q5
+    prompt: |
+      The lecture calls three groups of requirements the **architectural drivers**. Which list is it?
+    options:
+      - "Actors, use cases, user flows"
+      - "Frontend, backend, database"
+      - "Features, quality attributes, system constraints"
+      - "Scalability, availability, performance"
+    answer: 2
+    explanation: |
+      They "drive" the decision from an infinite universe of possible designs toward one that satisfies the client.
+      Actors/use cases/flows are the tools for capturing features (next lecture); scalability/availability/performance are
+      examples of quality attributes.
+  - id: q6
+    prompt: |
+      Two teams build the **same set of features** for the same client, but their systems behave very differently under load and failures. According to the lecture, what explains this?
+    options:
+      - "They must have implemented different features"
+      - "Different architectures provide different quality attributes: the architecture defines them"
+      - "Quality attributes are independent of architecture and come from the programming language only"
+      - "One team ignored the system constraints, and constraints alone decide scalability"
+    answer: 1
+    explanation: |
+      Same features, different architecture, different qualities. That is why quality attributes, unlike features,
+      directly dictate the architecture, and why choosing among architectures is hard.

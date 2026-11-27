@@ -1,0 +1,21 @@
+id: real-or-negotiable
+title: Real constraint or negotiable?
+kind: classify
+difficulty: medium
+statement: |
+  Before taking on a constraint, separate the **real** ones (nothing we can do) from the **self-imposed** ones that
+  could be negotiated or removed. Judge each statement using only the facts given in it.
+hints:
+  - "A law or a signed contract with a penalty is real. A habit, a preference or a soft date is worth challenging."
+categories: ["Real (accept it)", "Self-imposed (question it)"]
+items:
+  - {id: i1, text: "Law: payment card data must be stored according to a regulation that applies to our business", category: "Real (accept it)"}
+  - {id: i2, text: "The launch date was picked by a manager as a nice round date; nothing breaks if it moves by a month", category: "Self-imposed (question it)"}
+  - {id: i3, text: "We use one cloud vendor because the previous team liked it; no contract binds us", category: "Self-imposed (question it)"}
+  - {id: i4, text: "A signed three-year contract with a hosting provider includes a heavy penalty for leaving", category: "Real (accept it)"}
+  - {id: i5, text: "We assume the system must be written in Java although no rule or contract says so", category: "Self-imposed (question it)"}
+  - {id: i6, text: "The government requires that citizens' health data stays inside the country", category: "Real (accept it)"}
+explanation: |
+  The lecture warns not to take any constraint lightly: external rules and signed commitments leave little room, but
+  deadlines, budgets and technology habits may have room to move, and a new project can be the chance to explore better
+  options. Accepting an imaginary constraint is expensive because it is very hard to back away later.

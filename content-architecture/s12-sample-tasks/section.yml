@@ -1,0 +1,6 @@
+id: s12-sample-tasks
+course: "Software Architecture & Design of Modern Large Scale Systems"
+title: "Sample Tasks"
+notes: ""   # not part of the Udemy course: examples of each task kind; delete this folder when you have real ones
+lectures:
+  - {id: l54-sample-practical-tasks, number: 54, title: "Sample practical tasks"}

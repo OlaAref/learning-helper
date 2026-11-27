@@ -1,4 +1,4 @@
-# Starts the two microservices and the gateway, each in its own window.
+# Starts the three microservices and the gateway, each in its own window.
 # Run from a terminal that has NOTION_TOKEN set; the new windows inherit it.
 # Build first:  cd ui; npm install; npm run build; cd ..; mvn -q package
 $root = $PSScriptRoot
@@ -21,6 +21,7 @@ if (-not $env:NOTION_TOKEN) {
 
 Start-Service-Window 'notion-service :8081' 'services\notion-service' "notion-service-$version.jar"
 Start-Service-Window 'db-lab-service :8082' 'services\db-lab-service' "db-lab-service-$version.jar"
+Start-Service-Window 'architecture-lab-service :8083' 'servicesrchitecture-lab-service' "architecture-lab-service-$version.jar"
 Start-Service-Window 'gateway :8080'        'gateway'                 "gateway-$version.jar"
 
-Write-Host 'Open http://localhost:8080 once the three windows say "Started".'
+Write-Host 'Open http://localhost:8080 once the four windows say "Started".'

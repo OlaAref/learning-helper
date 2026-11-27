@@ -1,0 +1,11 @@
+id: s03-most-important-quality-attributes
+course: "Software Architecture & Design of Modern Large Scale Systems"
+title: "Most Important Quality Attributes in Large Scale Systems"
+notes: "Software Architecture & Design of Modern Large Scale Systems / Most Important Quality Attributes in Large Scale Systems"   # the page in notion-mirror
+lectures:
+  - {id: l08-performance, number: 8, title: "Performance"}
+  - {id: l09-scalability, number: 9, title: "Scalability"}
+  - {id: l10-availability-introduction-and-measurement, number: 10, title: "Availability - Introduction & Measurement"}
+  - {id: l11-fault-tolerance-and-high-availability, number: 11, title: "Fault Tolerance & High Availability"}
+  - {id: l12-sla-slo-sli, number: 12, title: "SLA, SLO, SLI"}
+  - {id: l13-real-world-sla-examples-from-the-industry, number: 13, title: "Real World SLA Examples from the Industry"}

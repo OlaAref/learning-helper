@@ -1,0 +1,9 @@
+id: s07-patterns-and-styles
+course: "Software Architecture & Design of Modern Large Scale Systems"
+title: "Software Architecture Patterns and Styles"
+notes: "Software Architecture & Design of Modern Large Scale Systems / Software Architecture Patterns and Styles"   # the page in notion-mirror
+lectures:
+  - {id: l34-introduction-to-software-architecture-patterns-and-styles, number: 34, title: "Introduction to Software Architecture Patterns & Styles"}
+  - {id: l35-multi-tier-architecture, number: 35, title: "Multi-Tier Architecture"}
+  - {id: l36-microservices-architecture, number: 36, title: "Microservices Architecture"}
+  - {id: l37-event-driven-architecture, number: 37, title: "Event Driven Architecture"}

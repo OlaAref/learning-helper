@@ -23,4 +23,7 @@ export const GridIcon = () => (
 export const DatabaseIcon = () => (
   <Svg size={24} stroke={1.8}><ellipse cx="12" cy="5.5" rx="7" ry="2.8" /><path d="M5 5.5v13c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-13" /><path d="M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8" /></Svg>
 )
+export const LayersIcon = () => (
+  <Svg size={24} stroke={1.8}><path d="M12 3l9 5-9 5-9-5z" /><path d="M3 13l9 5 9-5" /><path d="M3 17.5l9 5 9-5" /></Svg>
+)
 export const BigSyncIcon = () => <Svg size={24} stroke={1.8}><path d="M20 11a8 8 0 10-2.3 5.7" /><path d="M20 4v7h-7" /></Svg>

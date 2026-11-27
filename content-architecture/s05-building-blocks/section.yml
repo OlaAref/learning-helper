@@ -1,0 +1,13 @@
+id: s05-building-blocks
+course: "Software Architecture & Design of Modern Large Scale Systems"
+title: "Large Scale Systems Architectural Building Blocks"
+notes: "Software Architecture & Design of Modern Large Scale Systems / Large Scale Systems Architectural Building Blocks"   # the page in notion-mirror
+lectures:
+  - {id: l18-dns-load-balancing-and-gslb, number: 18, title: "DNS, Load Balancing & GSLB"}
+  - {id: l19-load-balancing-solutions-and-cloud-technologies, number: 19, title: "Load Balancing Solutions & Cloud Technologies"}
+  - {id: l20-message-brokers, number: 20, title: "Message Brokers"}
+  - {id: l21-message-brokers-solutions-and-cloud-technologies, number: 21, title: "Message Brokers Solutions & Cloud Technologies"}
+  - {id: l22-api-gateway, number: 22, title: "API Gateway"}
+  - {id: l23-api-gateway-solutions-and-cloud-technologies, number: 23, title: "API Gateway Solutions & Cloud Technologies"}
+  - {id: l24-content-delivery-network-cdn, number: 24, title: "Content Delivery Network - CDN"}
+  - {id: l25-cdn-solutions-and-cloud-technologies, number: 25, title: "CDN Solutions & Cloud Technologies"}

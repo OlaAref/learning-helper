@@ -1,0 +1,21 @@
+id: classify-constraints
+title: Technical, business or legal?
+kind: classify
+difficulty: easy
+statement: Sort each constraint by its source.
+hints:
+  - "Ask who imposes it: engineering reality, the business, or a regulator."
+categories: ["Technical", "Business", "Legal"]
+items:
+  - {id: i1, text: "All services must run in our own data centres", category: "Technical"}
+  - {id: i2, text: "The app must work on browsers that do not support WebSockets", category: "Technical"}
+  - {id: i3, text: "The budget allows only five engineers for 6 months", category: "Business"}
+  - {id: i4, text: "Shipping and billing must be handled by third-party providers so that we focus on the shopping experience", category: "Business"}
+  - {id: i5, text: "Patient records may only be accessed by authorised staff and must be stored securely (HIPAA)", category: "Legal"}
+  - {id: i6, text: "EU users' personal data may only be retained for a limited, declared period (GDPR)", category: "Legal"}
+  - {id: i7, text: "All code must be written in the in-house framework because hiring for other stacks is hard", category: "Technical"}
+  - {id: i8, text: "The product must be on the market before the main competitor's launch in March", category: "Business"}
+explanation: |
+  Technical constraints (hardware, vendor, language, platforms) look like implementation details but restrict
+  architecture. Business constraints come from budget, time and strategy (including using third parties). Legal
+  constraints come from laws and depend on the country and industry.

@@ -1,0 +1,26 @@
+id: clarifying-questions
+title: Turn a one-line request into clarifying questions
+kind: checklist
+difficulty: medium
+statement: |
+  The client's whole brief is: **"Build a service where people can book a seat in a car that is already going their way, for a fee."**
+  (Pick any other one-liner if you prefer: a file storage service or a video streaming service.)
+
+  On paper, write at least **six questions** you would ask before drawing any architecture. Then tick what your list
+  really covers.
+hints:
+  - "Think of three buckets: what the system does, how well it must do it, and what limits you."
+  - "Ask about scale in numbers (users per day, peak load); a vague answer cannot be tested later."
+passMark: 5
+items:
+  - {id: c1, text: "I asked who the actors/users are (for example rider and driver, maybe an admin)"}
+  - {id: c2, text: "I asked about the core features: real time vs booked in advance, mobile vs desktop vs both"}
+  - {id: c3, text: "I asked whether money flows through our system or directly between users"}
+  - {id: c4, text: "I asked for numbers on scale: users, rides per day, peak load, data volume"}
+  - {id: c5, text: "I asked about expected speed and availability in measurable terms, not words like fast or reliable"}
+  - {id: c6, text: "I asked about constraints: deadline, budget, team size, mandated vendors or hosting"}
+  - {id: c7, text: "I asked about legal or regulatory limits for the countries and data involved"}
+explanation: |
+  Five of seven is a solid list. The point of the exercise is the lecture's claim that gathering requirements is already
+  part of the solution: each answer (features, measurable qualities, constraints) narrows the design space, and the
+  client often does not know the answer until you ask.
