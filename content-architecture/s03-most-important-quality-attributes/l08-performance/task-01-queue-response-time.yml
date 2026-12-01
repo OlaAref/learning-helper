@@ -1,0 +1,21 @@
+id: queue-response-time
+title: Response time is more than processing time
+kind: calc
+difficulty: easy
+statement: |
+  A service has one worker that processes one request at a time. Each request needs **10 ms** of processing. Five
+  requests arrive at exactly the same moment and are served in arrival order. Time starts when they arrive; ignore
+  network transit.
+hints:
+  - "The k-th request waits for the k-1 requests in front of it, then needs its own 10 ms."
+  - "The average response time is the sum of the five response times divided by five."
+  - "A timer inside the request handler measures only the processing time."
+parts:
+  - { id: p1, label: "Response time of the 3rd request", unit: ms, answer: 30, tolerance: 0.001 }
+  - { id: p2, label: "Response time of the 5th request", unit: ms, answer: 50, tolerance: 0.001 }
+  - { id: p3, label: "Average response time of the five requests", unit: ms, answer: 30, tolerance: 0.001 }
+  - { id: p4, label: "Average time a timer inside the handler would report", unit: ms, answer: 10, tolerance: 0.001 }
+explanation: |
+  Response times are 10, 20, 30, 40 and 50 ms, so the average is 30 ms, while the server-side timer reports 10 ms for
+  every request. The gap is the waiting time in the queue. This is the first measurement consideration of the lecture:
+  measure the response time as the client perceives it, including the time spent in network and software queues.

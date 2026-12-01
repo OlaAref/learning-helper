@@ -1,0 +1,24 @@
+id: split-the-monolith
+title: Review your plan to scale the team
+kind: checklist
+difficulty: medium
+statement: |
+  A 60-engineer team works on one code base: meetings are crowded, merges conflict, testing is slow because nothing is isolated
+  and releases are rare and risky. On paper, outline how you would split it into services, then tick every item your plan
+  satisfies. Nothing here is verified automatically; be honest.
+hints:
+  - "Libraries and modules help, but as long as they are released together they are still tightly coupled."
+passMark: 5
+items:
+  - { id: c1, text: "Each service has its own code base and its own team that owns it" }
+  - { id: c2, text: "Each service has its own release schedule: releasing one does not require releasing others" }
+  - { id: c3, text: "Services talk to each other through loosely coupled protocols over the network, not through shared code or each other's internals" }
+  - { id: c4, text: "A change in one service can be tested in isolation instead of retesting the whole system" }
+  - { id: c5, text: "Releases are small and frequent, so each carries less risk" }
+  - { id: c6, text: "I wrote down what the split costs (network calls, distributed failures, more operations) and accepted it" }
+explanation: |
+  The lecture's chain: module and library separation lets groups work with less interference, but releases are still coupled.
+  Separate services with their own code base, stack and release schedule give much better engineering productivity. The split
+  is not free: that is what the architecture patterns section examines in detail. Fundamentals of Software Architecture (the
+  chapter on team size and process loss) and Brooks's law describe the same effect: past a point, more people on one code
+  base give less.

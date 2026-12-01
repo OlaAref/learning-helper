@@ -1,0 +1,28 @@
+id: service-credit
+title: Work out the service credit
+kind: calc
+difficulty: medium
+statement: |
+  This task uses a **fictional** SLA that has the same shape as vendor SLAs; read the real ones for actual figures.
+
+  | Monthly uptime | Service credit (percent of the month's bill) |
+  | --- | --- |
+  | 99.9% or more | 0% |
+  | 99.0% up to (not including) 99.9% | 10% |
+  | 95.0% up to (not including) 99.0% | 30% |
+  | below 95.0% | 100% |
+
+  In a 30-day month (43,200 minutes) your service had two outages of 50 and 40 minutes. The month's bill is **$4,000**.
+hints:
+  - "Monthly uptime = 1 - total downtime / 43,200."
+  - "Find the row of the table and multiply the bill by the percentage."
+  - "For the last part: 1% of 43,200 minutes is the downtime at which uptime would be exactly 99%."
+parts:
+  - { id: p1, label: "Monthly uptime", unit: "%", answer: 99.7917, tolerance: 0.000001 }
+  - { id: p2, label: "Service credit percentage", unit: "%", answer: 10, tolerance: 0.001 }
+  - { id: p3, label: "Service credit in dollars", unit: USD, answer: 400, tolerance: 0.001 }
+  - { id: p4, label: "Total downtime in the month above which the credit would rise to 30%", unit: minutes, answer: 432, tolerance: 0.001 }
+explanation: |
+  Downtime is 90 minutes, so uptime is 1 - 90/43,200 = 99.7917%, which falls in the 99.0% to 99.9% row: 10% of $4,000 is $400. The credit
+  steps up once downtime exceeds 432 minutes (7.2 hours). Notice that $400 hardly compensates a business for 90 minutes of lost sales,
+  which is why fault tolerance beats relying on the SLA.

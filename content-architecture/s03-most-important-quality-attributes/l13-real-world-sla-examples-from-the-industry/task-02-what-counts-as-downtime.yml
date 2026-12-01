@@ -1,0 +1,21 @@
+id: what-counts-as-downtime
+title: What usually counts as downtime?
+kind: classify
+difficulty: medium
+statement: |
+  Vendor SLAs define what counts as downtime and list exclusions. Sort these cases the way SLAs typically treat them. The pattern is
+  typical, not universal: always check the actual text of the SLA you rely on.
+hints:
+  - "Provider-caused and unplanned usually counts; planned, customer-caused or beyond-control events are usually excluded."
+categories: [ "Usually counts as downtime", "Usually excluded" ]
+items:
+  - { id: i1, text: "The provider's service returns errors for every request during a five-minute interval because of a faulty release", category: "Usually counts as downtime" }
+  - { id: i2, text: "Scheduled maintenance announced to customers in advance", category: "Usually excluded" }
+  - { id: i3, text: "An outage caused by the customer's own misconfiguration", category: "Usually excluded" }
+  - { id: i4, text: "A force majeure event such as a natural disaster", category: "Usually excluded" }
+  - { id: i5, text: "A provider network failure makes the service unreachable for customers", category: "Usually counts as downtime" }
+  - { id: i6, text: "The customer exceeds documented quotas and is throttled", category: "Usually excluded" }
+explanation: |
+  The SLA wording is where the real promise lives. Providers define downtime narrowly (for example a period of continuous errors) and exclude
+  planned work, customer-caused problems and events beyond their control, so the practical availability you can rely on is lower
+  than the headline figure.

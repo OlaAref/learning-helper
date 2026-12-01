@@ -1,0 +1,19 @@
+id: downtime-table
+title: Build your own nines table
+kind: calc
+difficulty: easy
+statement: |
+  Compute the allowed downtime for each target. Use a 365-day year (8,760 hours) and a 30-day month (720 hours).
+hints:
+  - "Allowed downtime = (1 - availability) x period."
+  - "A day has 86,400 seconds."
+parts:
+  - { id: p1, label: "99.9% availability: downtime allowed per day", unit: seconds, answer: 86.4, tolerance: 0.001 }
+  - { id: p2, label: "99.95% availability: downtime allowed per year", unit: hours, answer: 4.38, tolerance: 0.001 }
+  - { id: p3, label: "99.999% availability: downtime allowed per year", unit: minutes, answer: 5.256, tolerance: 0.001 }
+  - { id: p4, label: "90% availability: downtime per year", unit: days, answer: 36.5, tolerance: 0.001 }
+  - { id: p5, label: "95% availability: downtime per 30-day month", unit: hours, answer: 36, tolerance: 0.001 }
+explanation: |
+  99.9% leaves 86.4 s a day (the lecture's "less than 1.5 minutes per day"); 99.95% leaves 4.38 hours a year; five nines leave
+  5.26 minutes a year; 90% is 36.5 days of downtime a year and 95% is 36 hours a month, which is why neither counts as high
+  availability. Every extra nine divides the allowed downtime by ten.

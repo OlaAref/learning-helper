@@ -1,0 +1,23 @@
+id: failure-sources
+title: Where did the failure come from?
+kind: classify
+difficulty: easy
+statement: |
+  Sort each incident into the failure category the lecture uses.
+hints:
+  - "Did a person do something, did our code misbehave, or did equipment or the infrastructure break?"
+categories: [ "Human error", "Software error", "Hardware failure" ]
+items:
+  - { id: i1, text: "A faulty configuration file is pushed to production", category: "Human error" }
+  - { id: i2, text: "A new version that was not thoroughly tested is deployed", category: "Human error" }
+  - { id: i3, text: "An out-of-memory exception kills the process", category: "Software error" }
+  - { id: i4, text: "An exceptionally long garbage collection makes the instance unresponsive", category: "Software error" }
+  - { id: i5, text: "A power outage after a natural disaster takes down a data centre", category: "Hardware failure" }
+  - { id: i6, text: "A router breaks down", category: "Hardware failure" }
+  - { id: i7, text: "An engineer runs the wrong script against the production database", category: "Human error" }
+  - { id: i8, text: "A native library crashes with a segmentation fault", category: "Software error" }
+  - { id: i9, text: "A disk reaches the end of its shelf life", category: "Hardware failure" }
+explanation: |
+  Human error is the most common source, so review, testing and release processes matter. Software errors cover crashes and
+  pauses inside our own code or runtimes. Hardware failures include servers, routers, storage, power and network infrastructure.
+  Since every category will occur eventually, the architecture must tolerate them rather than only try to prevent them.

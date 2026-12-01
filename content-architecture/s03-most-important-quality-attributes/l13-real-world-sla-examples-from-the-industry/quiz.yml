@@ -1,0 +1,66 @@
+questions:
+  - id: q1
+    prompt: |
+      The lecture is only a list of links to cloud vendor SLAs (AWS, Google Cloud, Microsoft Azure) and to GitHub Enterprise and Atlassian SLAs. Why should an architect read such SLAs?
+    options:
+      - "To copy their marketing text"
+      - "Because they show what providers actually promise (and what they exclude), which limits the SLA and SLOs you can offer on top of them"
+      - "Because every SLA is identical"
+      - "Only lawyers need to read them"
+    answer: 1
+    explanation: |
+      Your own availability can be no better than the dependencies it needs on its critical path. If your service needs three components
+      with 99.9% each in series, the ceiling is about 99.7%, no matter how good your own code is. Reading the vendors' SLAs tells you
+      what they promise, how they measure it and what is excluded.
+  - id: q2
+    prompt: |
+      A typical vendor SLA says a monthly uptime below a threshold earns the customer a **service credit**. What does that usually mean for the customer?
+    options:
+      - "A full refund of the whole contract plus compensation for lost revenue"
+      - "A partial credit on a future bill, usually claimed by the customer, which rarely covers the business loss caused by the outage"
+      - "Free software forever"
+      - "Nothing, SLAs are not enforceable"
+    answer: 1
+    explanation: |
+      The lecture's SLA lecture lists full or partial refunds, subscription extensions and service credits as penalties. In practice the
+      remedy is mostly a limited credit, so it compensates for the fee, not for your own lost sales. This is another reason to define your
+      own SLOs and a fault-tolerant design instead of relying on the SLA as insurance. Always read the actual vendor text to confirm
+      the details.
+  - id: q3
+    prompt: |
+      Which question must you answer when reading any SLA?
+    options:
+      - "What colour is the logo?"
+      - "How is downtime defined and measured, over which period, and what is excluded?"
+      - "Who wrote the document?"
+      - "How many pages does it have?"
+    answer: 1
+    explanation: |
+      The same "99.9%" can mean very different things depending on the measurement window (month versus year), the definition of
+      downtime (for example a minimum duration of errors), the scope (per region, per service) and exclusions such as scheduled maintenance
+      or customer-caused issues.
+  - id: q4
+    prompt: |
+      Predict: a vendor's SLA promises 99.95% monthly uptime for each region. You deploy one instance in one region and the vendor has a 25-minute outage in that region in a 30-day month. What do you conclude?
+    options:
+      - "The vendor missed the SLA objective (the budget is 21.6 minutes), so you may claim the stated remedy, and your own service was down for 25 minutes regardless"
+      - "The vendor met the SLA because 25 minutes is small"
+      - "The outage does not count because it was only one region"
+      - "Your service stays up thanks to the vendor's credit"
+    answer: 0
+    explanation: |
+      0.05% of 43,200 minutes is 21.6 minutes, so 25 minutes misses it. The credit comes later and is limited; the outage is your users' downtime
+      now. A design with replicas in another region (fault tolerance) is what would have kept your service up. This is a worked example of
+      the SLA, SLO and SLI roles using a fictional figure.
+  - id: q5
+    prompt: |
+      Which of these is usually **excluded** from the downtime that counts in an SLA?
+    options:
+      - "A complete outage caused by the provider's faulty software update"
+      - "Scheduled maintenance announced in advance, or an outage caused by the customer's own misconfiguration"
+      - "A regional power failure inside the provider's data centre"
+      - "A storage service that returns errors for every request for an hour"
+    answer: 1
+    explanation: |
+      Exclusions typically include scheduled maintenance, force majeure, the customer's own errors or exceeding documented limits. The
+      exact list differs per vendor, so verify it in the document you are signing.

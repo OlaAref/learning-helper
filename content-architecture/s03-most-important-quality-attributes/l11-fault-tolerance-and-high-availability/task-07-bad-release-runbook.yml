@@ -1,0 +1,22 @@
+id: bad-release-runbook
+title: Plan the response to a bad release
+kind: checklist
+difficulty: medium
+statement: |
+  A new version has just been rolled out to every server and the error rate is climbing. On paper, write a short runbook for the
+  on-call engineer, then tick every item it covers. This is self-assessed.
+hints:
+  - "Think about detection, isolation, recovery and what must be decided before the incident."
+passMark: 5
+items:
+  - { id: c1, text: "An automatic alert fires when the error rate or response time of a host or release crosses a threshold" }
+  - { id: c2, text: "Traffic is stopped from going to instances that are clearly faulty" }
+  - { id: c3, text: "The runbook says how to roll back to the previous stable version, ideally automatically" }
+  - { id: c4, text: "Restarting an instance is listed as a recovery option, with the assumption that the problem may go away" }
+  - { id: c5, text: "The on-call engineer does not have to improvise: steps are written down in advance" }
+  - { id: c6, text: "Future releases are rolled out to a small share of servers first, so a bad version cannot take everything down at once" }
+explanation: |
+  The lecture names rollback as the way to prevent a bad release from making the whole system unavailable, with the system detecting
+  errors on the new version automatically. The SLO lecture adds the recovery plan: alerts, automatic failover, restarts,
+  rollbacks and predefined handbooks. Phased (canary) rollouts go beyond the lecture; the Google SRE book describes them as one way to
+  spend the error budget safely.

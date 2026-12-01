@@ -1,0 +1,23 @@
+id: sla-slo-sli
+title: SLA, SLO or SLI?
+kind: classify
+difficulty: easy
+statement: |
+  Classify each statement for an online storage service.
+hints:
+  - "SLA: a contract with consequences. SLO: a target. SLI: a measured number."
+categories: [ "SLA", "SLO", "SLI" ]
+items:
+  - { id: i1, text: "If monthly availability falls below 99.9%, the customer receives a 10% service credit", category: "SLA" }
+  - { id: i2, text: "Our goal: the 90th percentile of response time stays under 100 ms", category: "SLO" }
+  - { id: i3, text: "Last month 99.94% of requests succeeded", category: "SLI" }
+  - { id: i4, text: "The 90th percentile of the last ten minutes of response times was 87 ms", category: "SLI" }
+  - { id: i5, text: "The service targets availability of three nines", category: "SLO" }
+  - { id: i6, text: "Free-trial users get a three-day extension if a major outage happens during their trial", category: "SLA" }
+  - { id: i7, text: "Internally the team aims for 99.99% availability", category: "SLO" }
+  - { id: i8, text: "The fraction of failed requests computed from the load balancer logs", category: "SLI" }
+explanation: |
+  An SLA is a contract that includes consequences and is written by the business and legal teams (it can also exist for free users or
+  internal customers, though internal ones rarely carry penalties). An SLO is a target value or range for one attribute. An SLI is the
+  quantitative measure you compare with the SLO. The same number can play two roles: "99.9%" is an SLO when it is a target and an SLA
+  promise when a contract attaches a remedy to it.

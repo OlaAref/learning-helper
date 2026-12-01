@@ -1,0 +1,25 @@
+id: composite-availability
+title: Availability of a chain of components
+kind: calc
+difficulty: hard
+statement: |
+  This task goes beyond the lecture (it uses the standard series and parallel reliability model, assuming failures are
+  **independent**). A request needs every component of a chain to work (series). A component that has redundant copies works if
+  at least one copy works (parallel).
+
+  - Series: `A = A1 x A2 x ...`
+  - Parallel copies: `A = 1 - (1 - A1) x (1 - A2) x ...`
+hints:
+  - "Series multiplies availabilities, so the chain is always worse than its weakest link."
+  - "Two parallel copies fail together only with probability (1 - A) x (1 - A)."
+  - "For the chain compute the redundant app tier first, then multiply the three tiers."
+parts:
+  - { id: p1, label: "Three components in series, each 99.9% available", unit: "%", answer: 99.7003, tolerance: 0.000005 }
+  - { id: p2, label: "Two redundant copies of one 99.9% component", unit: "%", answer: 99.9999, tolerance: 0.000001 }
+  - { id: p3, label: "Chain: one load balancer (99.99%), two redundant app servers (99.9% each), one database (99.95%)", unit: "%", answer: 99.9399, tolerance: 0.000005 }
+explanation: |
+  Three 99.9% components in series give 99.7003%: each hop makes the whole worse than any part. Two independent replicas of a 99.9%
+  component give 99.9999%. In the chain, the redundant app tier is almost perfect (99.9999%), so the result is limited by the
+  load balancer and database that are still single copies: 0.9999 x 0.999999 x 0.9995 = 99.9399%. The weakest non-redundant link
+  caps the availability, which is why fault tolerance starts with eliminating single points of failure. Real failures are rarely
+  fully independent (shared power, shared deployment), so treat these numbers as upper bounds.

@@ -1,0 +1,20 @@
+id: pick-the-metric
+title: Response time or throughput?
+kind: classify
+difficulty: easy
+statement: |
+  For each system, decide which performance metric the architecture should be designed around first.
+hints:
+  - "Is a person waiting for an answer in the critical path of an interaction, or is the system chewing through a stream of work?"
+categories: [ "Response time (latency)", "Throughput" ]
+items:
+  - { id: i1, text: "A shopper presses Pay and waits for the confirmation page", category: "Response time (latency)" }
+  - { id: i2, text: "A log pipeline that ingests and analyses events from 5,000 servers", category: "Throughput" }
+  - { id: i3, text: "Search suggestions that appear while the user types", category: "Response time (latency)" }
+  - { id: i4, text: "A nightly job that computes recommendations for 50 million users", category: "Throughput" }
+  - { id: i5, text: "A video transcoding farm measured in hours of video converted per hour", category: "Throughput" }
+  - { id: i6, text: "A trader clicking Buy in a trading terminal", category: "Response time (latency)" }
+explanation: |
+  Response time dominates wherever a user interaction is blocked on the system. Throughput dominates for pipelines and
+  batch work, where the amount of work or data per unit of time defines how good the system is. Real systems usually have
+  goals for both, but one of them drives the design.

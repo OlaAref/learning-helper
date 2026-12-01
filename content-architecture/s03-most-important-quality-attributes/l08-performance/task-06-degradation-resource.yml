@@ -1,0 +1,20 @@
+id: degradation-resource
+title: Which resource is full?
+kind: classify
+difficulty: medium
+statement: |
+  Performance degrades steeply when a resource is fully utilised. Match each observation to the resource that is most
+  likely the bottleneck.
+hints:
+  - "Think about what each resource looks like on a dashboard: utilisation, heap size, connection counts, queue depth."
+categories: [ "CPU", "Memory", "Connections / I/O", "Software queue" ]
+items:
+  - { id: i1, text: "All application servers sit at 98% CPU while response times climb steeply with load", category: "CPU" }
+  - { id: i2, text: "Heap usage is near its limit, garbage collection pauses are long and the process is restarted by out-of-memory errors", category: "Memory" }
+  - { id: i3, text: "Errors like 'too many open files' or 'connection refused' appear while CPU stays at 30%", category: "Connections / I/O" }
+  - { id: i4, text: "The message backlog keeps growing because consumers cannot keep up with producers", category: "Software queue" }
+  - { id: i5, text: "Request threads are all blocked waiting for one of 20 database connections", category: "Connections / I/O" }
+  - { id: i6, text: "The container is killed by the OS every few hours for exceeding its memory limit", category: "Memory" }
+explanation: |
+  The lecture lists CPU, memory, connections or I/O limits of the OS and the network, and software queues at capacity as the
+  usual saturated resources. Identifying which one is full tells you whether to optimise, add capacity or change the design.

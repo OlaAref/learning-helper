@@ -1,0 +1,19 @@
+id: tail-amplification
+title: One slow call in many
+kind: calc
+difficulty: hard
+statement: |
+  An end-user request fans out to **n backend calls** and finishes only when the slowest one returns. Each backend
+  call independently exceeds your latency goal in 1% of cases (its 99th percentile equals the goal). This effect is
+  called *tail latency amplification* (see Designing Data-Intensive Applications, chapter 2).
+hints:
+  - "P(at least one slow call) = 1 - P(all calls are fast) = 1 - 0.99^n."
+  - "For the last part solve 1 - (1 - q)^100 = 0.01 for q."
+parts:
+  - { id: p1, label: "Share of end-user requests that hit at least one slow call when n = 10", unit: "%", answer: 9.5618, tolerance: 0.001 }
+  - { id: p2, label: "Share of end-user requests that hit at least one slow call when n = 100", unit: "%", answer: 63.3968, tolerance: 0.001 }
+  - { id: p3, label: "Largest per-call slow probability that keeps end-user requests with a slow call at 1% when n = 100", unit: "%", answer: 0.01005, tolerance: 0.01 }
+explanation: |
+  With 10 calls, 1 - 0.99^10 = 9.56% of end-user requests are slow; with 100 calls it is 63.4%. To keep the end-user
+  tail at 1% with 100 calls, each call may be slow only about 0.01% of the time. This is why backend services that are
+  called many times per user request are designed around very high percentiles, and why averages are useless there.

@@ -1,0 +1,24 @@
+id: high-availability-or-not
+title: Is it high availability?
+kind: classify
+difficulty: easy
+statement: |
+  The lecture reads high availability as **three nines (99.9%) or above**, the usual cloud-vendor standard. Classify these
+  situations. Use a 365-day year and a 24-hour day.
+hints:
+  - "Convert each situation to a percentage first."
+  - "99.9% allows 8.76 hours of downtime a year and 86.4 seconds a day."
+categories: [ "High availability (99.9% or more)", "Not high availability" ]
+items:
+  - { id: i1, text: "99% availability", category: "Not high availability" }
+  - { id: i2, text: "99.9% availability", category: "High availability (99.9% or more)" }
+  - { id: i3, text: "99.99% availability", category: "High availability (99.9% or more)" }
+  - { id: i4, text: "95% availability", category: "Not high availability" }
+  - { id: i5, text: "A total of 8 hours of downtime in a whole year", category: "High availability (99.9% or more)" }
+  - { id: i6, text: "The system is down 2 hours every day", category: "Not high availability" }
+  - { id: i7, text: "The system is down 1 minute every day", category: "High availability (99.9% or more)" }
+  - { id: i8, text: "One full day of downtime every month", category: "Not high availability" }
+explanation: |
+  8 hours a year is 99.909%, one minute a day is 99.93% and both pass. Two hours a day is 91.7%; one day a month is about 96.7%
+  (the lecture's "one day of downtime every month" for 95% is rounded); 99% still allows 3.65 days a year. There is no strict
+  definition, but below three nines users notice, and the cost of each additional nine rises steeply.

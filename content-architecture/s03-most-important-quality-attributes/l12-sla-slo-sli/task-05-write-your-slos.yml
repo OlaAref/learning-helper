@@ -1,0 +1,25 @@
+id: write-your-slos
+title: Write SLOs for a ride-hailing service
+kind: checklist
+difficulty: medium
+statement: |
+  A ride-hailing app lets riders request a car and see it approach on a map. On paper, write the objectives for this service
+  (a handful, not a dozen), the indicator that measures each, and an outline of the recovery plan. Then tick every item that your
+  draft satisfies. This task is self-assessed.
+hints:
+  - "Which two or three things do riders care about most? Availability of the request flow and the time to match a driver are good starts."
+  - "Write percentiles, a time window and the load for each objective."
+passMark: 6
+items:
+  - { id: c1, text: "I wrote at most four SLOs, each about something users care about" }
+  - { id: c2, text: "Each SLO has a number, a unit and a time window, so it is measurable and testable" }
+  - { id: c3, text: "Latency objectives use a percentile (tail latency), not an average" }
+  - { id: c4, text: "Each SLO names the SLI that measures it and where the data comes from (monitoring or logs)" }
+  - { id: c5, text: "Internal objectives are stricter than anything I would promise externally in an SLA" }
+  - { id: c6, text: "The targets leave an error budget; I did not promise 100%" }
+  - { id: c7, text: "The recovery plan covers alerts, automatic failover or restart, rollback and a written handbook" }
+explanation: |
+  This applies each consideration of the lecture to a concrete product. A sample draft: availability of the ride-request API 99.95%
+  per month (internal) and 99.9% (external); the 95th percentile of the time to show a first driver match below 3 seconds under normal
+  load; SLIs from load balancer success ratios and server-side plus client-reported timings; alerts when the error budget burns quickly,
+  automatic rollbacks and a handbook per alert.

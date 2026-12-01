@@ -1,0 +1,19 @@
+id: which-dimension
+title: Which scalability dimension?
+kind: classify
+difficulty: easy
+statement: |
+  Classify each action by the scalability dimension it uses.
+hints:
+  - "Same machine, bigger resources: vertical. More machines or instances: horizontal. Changing how the code and teams are organised: team."
+categories: [ "Vertical", "Horizontal", "Team / organisational" ]
+items:
+  - { id: i1, text: "Move the database to a machine with four times the RAM and faster disks", category: "Vertical" }
+  - { id: i2, text: "Run ten instances of the service behind a load balancer instead of two", category: "Horizontal" }
+  - { id: i3, text: "Split a 60-engineer monolith into services, each with its own code base and release schedule", category: "Team / organisational" }
+  - { id: i4, text: "Replace a bandwidth-bound server's network card with a faster one", category: "Vertical" }
+  - { id: i5, text: "Spread the database over five machines instead of one", category: "Horizontal" }
+  - { id: i6, text: "Extract a shared library owned by one group so merge conflicts and cross-team waiting drop", category: "Team / organisational" }
+explanation: |
+  The three dimensions are orthogonal: you can use any one, two or all three. Vertical and horizontal scaling grow the
+  system's capacity; team scalability keeps engineering productivity growing as the company hires.

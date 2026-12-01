@@ -1,0 +1,34 @@
+id: compute-slis
+title: Compute SLIs and compare them with the SLO
+kind: calc
+difficulty: medium
+statement: |
+  In one hour the load balancer logged **2,400,000 requests**, of which **2,398,320** returned a non-error response.
+
+  A separate sample of **1,000 requests** was bucketed by response time (each bucket counts the requests that took longer
+  than the previous bucket's limit and up to its own limit):
+
+  | Bucket (up to) | Requests |
+  | --- | --- |
+  | 50 ms | 600 |
+  | 80 ms | 330 |
+  | 100 ms | 40 |
+  | 150 ms | 20 |
+  | 400 ms | 10 |
+
+  Report a percentile as the upper limit of the bucket that contains it (so the p90 is the bucket holding the 900th fastest
+  request). The availability SLO is 99.9% and the latency SLO is "90th percentile under 100 ms".
+hints:
+  - "Availability SLI = successful requests / all requests."
+  - "Cumulative counts: 600, 930, 970, 990, 1,000."
+  - "Failed requests allowed by the SLO = (1 - 0.999) x total."
+parts:
+  - { id: p1, label: "Availability SLI", unit: "%", answer: 99.93, tolerance: 0.000001 }
+  - { id: p2, label: "90th percentile response time (bucket limit)", unit: ms, answer: 80, tolerance: 0.001 }
+  - { id: p3, label: "99th percentile response time (bucket limit)", unit: ms, answer: 150, tolerance: 0.001 }
+  - { id: p4, label: "Failed requests the availability SLO would still have allowed this hour, beyond those that already failed", unit: requests, answer: 720, tolerance: 0.001 }
+explanation: |
+  Failed requests: 2,400,000 - 2,398,320 = 1,680, so the SLI is 99.93%, above the 99.9% SLO (which allows 2,400 failures; 720 are left
+  in this hour's budget). Cumulative bucket counts are 600, 930, 970, 990 and 1,000, so the 900th request is in the 80 ms bucket and the
+  990th in the 150 ms bucket: the latency SLO (p90 under 100 ms) is met, while the p99 of 150 ms shows what the slowest 1% experience.
+  Indicators are numbers; objectives are the lines you compare them with.

@@ -1,0 +1,21 @@
+id: active-active-or-passive
+title: Active-active or active-passive?
+kind: classify
+difficulty: medium
+statement: |
+  Both redundancy strategies are used widely in industry. Decide which one each statement describes.
+hints:
+  - "Who takes requests: every replica, or only the primary?"
+categories: [ "Active-active", "Active-passive" ]
+items:
+  - { id: i1, text: "All replicas accept requests, so the load is spread across them", category: "Active-active" }
+  - { id: i2, text: "One primary takes all requests while the other replicas follow it by taking periodic snapshots of its state", category: "Active-passive" }
+  - { id: i3, text: "Keeping all the replicas in sync needs extra coordination and overhead", category: "Active-active" }
+  - { id: i4, text: "A clear leader has the most up-to-date data, which makes the implementation easier", category: "Active-passive" }
+  - { id: i5, text: "It also gives horizontal scalability: more traffic and better performance", category: "Active-active" }
+  - { id: i6, text: "It cannot scale the traffic because all requests still go to one machine", category: "Active-passive" }
+  - { id: i7, text: "If one replica fails, the others step in immediately because they were already serving requests", category: "Active-active" }
+explanation: |
+  Active-active trades implementation complexity (synchronisation between replicas that all accept traffic) for scalability and
+  instant failover. Active-passive trades scalability for simplicity: failover means promoting a follower, which may lag behind the
+  primary. Designing Data-Intensive Applications covers the replication details behind both models.

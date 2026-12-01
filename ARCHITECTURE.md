@@ -2,13 +2,15 @@
 
 Status: **approved and implemented**.
 
-Learning Helper merges two existing apps into one product with one UI, and has since gained a third project:
+Learning Helper merges two existing apps into one product with one UI, and has since gained three more projects:
 
-| Existing project | Becomes | What it does |
-|---|---|---|
-| `D:\Project\notion-mirror` | `notion-service` | Two-way mirror of Notion pages to local Markdown files |
-| `D:\Project\db-practice-lab` | `db-lab-service` | Quizzes and hands-on PostgreSQL tasks for the database course |
-| (new, no predecessor) | `architecture-lab-service` | Quizzes and practical tasks for the Software Architecture & Design of Modern Large Scale Systems course |
+| Existing project             | Becomes                                     | What it does                                                                                            |
+|------------------------------|---------------------------------------------|---------------------------------------------------------------------------------------------------------|
+| `D:\Project\notion-mirror`   | `notion-service`                            | Two-way mirror of Notion pages to local Markdown files                                                  |
+| `D:\Project\db-practice-lab` | `db-lab-service`                            | Quizzes and hands-on PostgreSQL tasks for the database course                                           |
+| (new, no predecessor)        | `architecture-lab-service`                  | Quizzes and practical tasks for the Software Architecture & Design of Modern Large Scale Systems course |
+| `D:\Project\db-visual-lab`   | `ui/src/db_visual/` (UI only, no service)   | Animated, step-through lessons for the database course                                                  |
+| (new, no predecessor)        | `ui/src/arch_visual/` (UI only, no service) | Animated, step-through lessons for the architecture course                                              |
 
 The two original folders are left untouched. Code and data are copied, not moved.
 
@@ -24,6 +26,7 @@ Browser ──► gateway :8080 ──┬── /api/notion/**  ──► notion
 - **One microservice per project.** Each owns its own data and can be started, stopped and tested alone.
 - **Gateway** is the single entry point: static UI, routing, and the local-only guard.
 - Services never call each other. The only link between the domains is in the UI (the home screen).
+- A project may have **no service** when it needs no server-side state: the two visual labs are UI only (section 4).
 
 ## 2. Folder layout
 
@@ -104,21 +107,26 @@ ui/src/
 ├── home/                        "Choose a project" screen
 ├── notion/                      api.ts, Sidebar, PageView, NewPageDialog, SettingsPanel, tree
 ├── dblab/                       api.ts, Sidebar, Home, LecturePage, QuizPlayer, TaskRunner, SessionPanel
-└── arch/                        api.ts, router.ts, Sidebar, Home, LecturePage, QuizPlayer, TaskRunner
+├── arch/                        api.ts, router.ts, Sidebar, Home, LecturePage, QuizPlayer, TaskRunner
+├── db_visual/                   router.ts, DbVisualApp, lessons/, scene/ (framework-free animation engine), components/
+├── arch_visual/                 router.ts, ArchVisualApp, lessons/, model.ts, stages/ (topology, sequence, sort, chart), components/
+└── shared/visual/               animation clock (player.ts) and isometric helpers (iso.ts) used by both visual labs
 ```
 
 Routes:
 
-| Hash | Screen |
-|---|---|
-| `#/` | Home: three project cards (Notion Sync, DB Practice Lab, Architecture Lab) |
-| `#/notion`, `#/notion/page/<id>` | Notion workspace |
-| `#/db` | DB lab overview |
-| `#/db/lecture/<section>/<lecture>` | Lecture + quiz |
-| `#/db/task/<section>/<lecture>/<task>` | Task runner |
-| `#/arch` | Architecture lab overview |
-| `#/arch/lecture/<section>/<lecture>` | Lecture + quiz + task list |
-| `#/arch/task/<section>/<lecture>/<task>` | Task runner |
+| Hash                                              | Screen                                                                                                            |
+|---------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|
+| `#/`                                              | Home: five project cards (Notion Sync, DB Practice Lab, Architecture Lab, DB Visual Lab, Architecture Visual Lab) |
+| `#/notion`, `#/notion/page/<id>`                  | Notion workspace                                                                                                  |
+| `#/db`                                            | DB lab overview                                                                                                   |
+| `#/db/lecture/<section>/<lecture>`                | Lecture + quiz                                                                                                    |
+| `#/db/task/<section>/<lecture>/<task>`            | Task runner                                                                                                       |
+| `#/arch`                                          | Architecture lab overview                                                                                         |
+| `#/arch/lecture/<section>/<lecture>`              | Lecture + quiz + task list                                                                                        |
+| `#/arch/task/<section>/<lecture>/<task>`          | Task runner                                                                                                       |
+| `#/db-visual`, `#/db-visual/<lesson>/<step>`      | DB Visual Lab lesson, one animated step at a time                                                                 |
+| `#/arch-visual`, `#/arch-visual/<lecture>/<step>` | Architecture Visual Lab lesson; lecture ids match `content-architecture/`                                         |
 
 Matching the approved design:
 
@@ -126,6 +134,33 @@ Matching the approved design:
 - "All projects" link at the bottom of every sidebar.
 - Light and dark mode on every screen. One theme for the whole app, remembered across screens and reloads.
 - All feature areas share one set of colour tokens (the existing stylesheets are merged; class names that clash are scoped per feature).
+
+### DB Visual Lab (UI only)
+
+- Moved from the standalone `D:\Project\db-visual-lab` (Vite + vanilla TS). The lesson data and the animation engine
+  (`scene/`: pure state model, pausable tween player, isometric SVG drawing, stage) moved unchanged. The shell was
+  rewritten
+  in React to match the other projects: same sidebar with "All projects", shared `lt`/`dk` theme, styles nested under
+  `.f-db-visual`.
+- No service, no gateway route, no API calls. Its home card shows "Runs in the browser" instead of a service status.
+- Progress (highest step seen per lesson) is kept in the browser's `localStorage` under `db-visual:seen`, not in
+  `data/`.
+- Conventions for adding lessons and new diagram kinds: `ui/src/db_visual/README.md`.
+
+### Architecture Visual Lab (UI only)
+
+- Animated lessons for the architecture course, built from the course notes in Notion: section 2 (lectures 3–6) and
+  section 3 (lectures 8–13). Lecture 7 is a resource list and has no lesson.
+- Four diagram engines, each a pure state model plus a stage that renders any state and animates between them:
+  an isometric **topology** (clients, load balancers, servers, databases, monitors, vendors, queues, with packets,
+  failures, scaling and status chips), a **sequence** diagram with a running clock, a **sorting board**, and **charts**
+  (percentile bars, scalability curves, an uptime strip, an error budget).
+- Every figure is computed in `arch_visual/numbers.ts` and checked by tests against the notes' verified values.
+- Each lesson links to the same lecture in Architecture Lab (`#/arch/lecture/<section>/<lecture>`) for its quiz and
+  tasks.
+- No service, no gateway route, no API calls. Progress in `localStorage` under `arch-visual:seen`.
+- The animation clock and isometric helpers live in `ui/src/shared/visual/`, shared with DB Visual Lab.
+- Conventions: `ui/src/arch_visual/README.md`.
 
 Each feature's `api.ts` only changes its base path (`/api/notion`, `/api/db`, `/api/arch`). A feature's data is fetched only while its screens are open, so a stopped service does not break the other project.
 

@@ -1,0 +1,104 @@
+questions:
+  - id: q1
+    prompt: |
+      Which pair of consequences does the lecture give for the business when a system is down too long or too often?
+    options:
+      - "Higher electricity bills and more meetings"
+      - "Lost revenue while users cannot use the system, and users leaving for competitors"
+      - "Lower code quality and more bugs"
+      - "Nothing, because users always come back"
+    answer: 1
+    explanation: |
+      If users cannot use the system, the ability to make money drops to zero for that time, and users who lose access for too
+      long or too frequently go to competitors. For a provider of services to other companies the impact is compounded, as in the
+      S3 outage example. For mission-critical systems (air traffic control, healthcare) it can also put lives at risk.
+  - id: q2
+    prompt: |
+      How is availability defined and measured with uptime and downtime?
+    options:
+      - "downtime / uptime"
+      - "uptime / (uptime + downtime), as a percentage of the whole period"
+      - "uptime x downtime"
+      - "the number of failures per year"
+    answer: 1
+    explanation: |
+      Availability is the fraction of time (or the probability) that the service is operationally functional and accessible. It is
+      the ratio between uptime and the entire time the system is running, which is uptime plus downtime. An agreement that states
+      "uptime" as a percentage is describing availability.
+  - id: q3
+    prompt: |
+      What do MTBF and MTTR mean, and how do they give availability?
+    options:
+      - "Maximum time before failure and maximum time to restart; availability = MTTR / MTBF"
+      - "Mean time between failures and mean time to recovery; availability = MTBF / (MTBF + MTTR)"
+      - "Mean time to backup and mean time to restore; availability = MTBF x MTTR"
+      - "Mean traffic per byte and mean traffic per request; availability = 1 / MTTR"
+    answer: 1
+    explanation: |
+      MTBF is the average time the system is operational; MTTR is the average time to detect and recover from a failure, which is the
+      average downtime per failure. Availability = MTBF / (MTBF + MTTR). Because it talks about averages and probabilities, this form
+      suits estimation more than measurement.
+  - id: q4
+    prompt: |
+      Predict: MTBF is 720 hours. Which change improves availability more, and why?
+    options:
+      - "Cutting MTTR from 2 hours to 6 minutes: 99.72% becomes about 99.986%"
+      - "Doubling MTBF from 720 to 1,440 hours with MTTR unchanged at 2 hours always beats it"
+      - "Neither changes availability"
+      - "Only MTBF matters; recovery time is irrelevant"
+    answer: 0
+    explanation: |
+      720/722 = 99.72% before; 720/720.1 = 99.986% after. The formula shows that if recovery time goes toward zero, availability
+      approaches 100% regardless of how often failures occur. Doubling MTBF to 1,440 hours gives 1,440/1,442 = 99.861%, which is
+      better than 99.72% but still worse than the fast-recovery option. This is the clue the lecture gives for how to achieve high
+      availability: detect and recover quickly.
+  - id: q5
+    prompt: |
+      A service is down 2.4 hours every day. Roughly what availability is that, and is it high availability?
+    options:
+      - "99%, which is high availability"
+      - "90%, which is not high availability: it is about 36 days of downtime a year"
+      - "99.9%, which is high availability"
+      - "50%, which is not high availability"
+    answer: 1
+    explanation: |
+      2.4 / 24 = 10% downtime, so 90% availability. Over a year that is 36.5 days. The lecture uses this to show that a number
+      that looks high (90%) is far from high availability.
+  - id: q6
+    prompt: |
+      According to the lecture, what is the typical industry standard for high availability set by cloud vendors?
+    options:
+      - "At least 90%"
+      - "Between 99% and 100%, typically 99.9% (three nines) or higher"
+      - "Exactly 100%"
+      - "95%"
+    answer: 1
+    explanation: |
+      99.9% allows under 1.5 minutes of downtime per day and about 8.76 hours per year, which is not very noticeable to users but
+      still leaves time for emergency maintenance. There is no strict definition of high availability, but "three nines or above" is
+      the common reading. Percentages are described by their number of nines: 99.9% is three nines, 99.99% is four nines.
+  - id: q7
+    prompt: |
+      Why is "100% availability" a bad target?
+    options:
+      - "Users do not want it"
+      - "It is extremely hard to achieve and leaves no time for planned or emergency maintenance and upgrades"
+      - "It is easy to reach with enough servers"
+      - "Cloud providers guarantee it"
+    answer: 1
+    explanation: |
+      Hardware fails, networks partition and upgrades need restarts. The Google SRE book makes the same point from the product side:
+      users cannot tell 100% from 99.999% because many other systems in the path (their Wi-Fi, ISP, power) are far less available, so the
+      enormous effort of the last fraction buys them nothing.
+  - id: q8
+    prompt: |
+      Predict: how many minutes of downtime per 30-day month does 99.99% allow?
+    options:
+      - "About 43 minutes"
+      - "About 4.3 minutes"
+      - "About 26 seconds"
+      - "About 8 hours"
+    answer: 1
+    explanation: |
+      0.0001 x 43,200 minutes = 4.32 minutes per 30-day month (about 52.6 minutes a year). 43 minutes is three nines (99.9%), and 8 hours
+      is roughly a year of three nines.

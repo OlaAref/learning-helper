@@ -1,0 +1,26 @@
+id: percentiles
+title: Read a percentile distribution
+kind: calc
+difficulty: medium
+statement: |
+  These are 20 response times in milliseconds, already sorted:
+
+  `10, 10, 10, 12, 12, 14, 15, 15, 18, 20, 20, 22, 25, 28, 30, 35, 40, 52, 120, 400`
+
+  Use the **nearest-rank** method: the p-th percentile is the value at position `ceil(p/100 x N)` in the sorted list
+  (counting from 1).
+hints:
+  - "p50 of 20 samples is the 10th value; p90 is the 18th."
+  - "For the mean add everything and divide by 20. The sum is 908."
+  - "For the last part count how many samples are at or below the mean."
+parts:
+  - { id: p1, label: "50th percentile (median)", unit: ms, answer: 20, tolerance: 0.001 }
+  - { id: p2, label: "90th percentile", unit: ms, answer: 52, tolerance: 0.001 }
+  - { id: p3, label: "99th percentile", unit: ms, answer: 400, tolerance: 0.001 }
+  - { id: p4, label: "Mean (average) response time", unit: ms, answer: 45.4, tolerance: 0.001 }
+  - { id: p5, label: "Share of requests that are at or below the mean", unit: "%", answer: 85, tolerance: 0.001 }
+explanation: |
+  p50 = 20 ms, p90 = 52 ms (18th value), p99 = 400 ms (20th value) and the mean is 908 / 20 = 45.4 ms. 17 of the 20
+  samples (85%) are at or below the mean, so the mean says nothing about the 3 slowest users, and the median says nothing
+  about the 120 ms and 400 ms outliers. Those slowest values are the tail latency; only the high percentiles show them.
+  Other tools may interpolate between samples and give slightly different numbers, but the lesson is the same.

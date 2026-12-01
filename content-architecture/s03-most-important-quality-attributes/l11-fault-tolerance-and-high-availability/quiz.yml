@@ -1,0 +1,104 @@
+questions:
+  - id: q1
+    prompt: |
+      Which are the three categories of failure sources the lecture names?
+    options:
+      - "Human error, software errors and hardware failures"
+      - "Network, disk and CPU"
+      - "Customers, competitors and regulators"
+      - "Development, testing and production"
+    answer: 0
+    explanation: |
+      Human error (a faulty config pushed to production, the wrong command or script, an insufficiently tested release) is the most
+      common source. Software errors include very long garbage collections and crashes such as out-of-memory errors, null pointer
+      exceptions and segmentation faults. Hardware failures include servers, routers and storage devices wearing out, power outages
+      and network failures.
+  - id: q2
+    prompt: |
+      Which statement best defines **fault tolerance**?
+    options:
+      - "A system that never has failures"
+      - "The ability of a system to remain operational and available despite failures of one or some of its components, possibly at a reduced level of performance"
+      - "Fast recovery after the entire system has crashed"
+      - "Having a good test suite"
+    answer: 1
+    explanation: |
+      Fault tolerance accepts that failures will happen despite good reviews, tests and maintenance. The system may keep the same
+      performance or a degraded one, but it does not become entirely unavailable. It is the main way to achieve high availability.
+  - id: q3
+    prompt: |
+      What are the three major tactics of fault tolerance in the lecture?
+    options:
+      - "Backup, restore and archive"
+      - "Failure prevention, failure detection and isolation, and recovery"
+      - "Caching, queuing and batching"
+      - "Monitoring, logging and tracing"
+    answer: 1
+    explanation: |
+      Prevention (eliminate single points of failure through redundancy), detection and isolation (a monitoring service finds the
+      faulty instance and takes it out of the group), and recovery (stop traffic to it, restart it, roll back to a stable version).
+  - id: q4
+    prompt: |
+      What is the best way to eliminate a single point of failure?
+    options:
+      - "Buy a more expensive server"
+      - "Replication and redundancy: multiple instances of the application and multiple replicas of the database on different machines"
+      - "Write more unit tests"
+      - "Remove the monitoring"
+    answer: 1
+    explanation: |
+      A more expensive server is still one server (vertical scaling gives no fault tolerance). Redundancy means a failed copy can be
+      replaced by another one. Time redundancy, repeating an operation until it succeeds or the system gives up, complements the spatial
+      redundancy of running replicas on different computers.
+  - id: q5
+    prompt: |
+      Which description matches an **active-passive** architecture?
+    options:
+      - "All replicas take requests and must stay in sync, so they share the load"
+      - "One primary takes all requests while the passive replicas follow it, for example with periodic snapshots; easier to build but it does not scale the traffic"
+      - "There are no replicas"
+      - "Every replica only takes backups"
+    answer: 1
+    explanation: |
+      Active-passive has a clear leader with the most up-to-date data and followers that take over if it fails, which keeps
+      implementation simple. The cost is that all requests still go to one machine, so there is no horizontal scalability. Active-active
+      spreads requests over all replicas (it is also horizontal scaling), at the price of non-trivial coordination to keep them in sync.
+  - id: q6
+    prompt: |
+      A monitoring service sometimes declares a healthy host dead (for example after a long garbage collection). Another monitoring
+      design never wrongly declares a host dead but occasionally misses a crashed host. Which is the better trade-off according to the lecture?
+    options:
+      - "The one that sometimes flags healthy hosts: false positives are acceptable, false negatives are not"
+      - "The one that misses crashed hosts: it is cheaper"
+      - "Both are equally good"
+      - "Neither: monitoring must be perfect"
+    answer: 0
+    explanation: |
+      A false positive costs some spare capacity and a restart. A false negative means a crashed server stays in rotation and keeps
+      failing real requests. The monitor does not need to be perfect as long as it has no false negatives.
+  - id: q7
+    prompt: |
+      Which pair describes the two ways a monitoring service can learn about a failed instance?
+    options:
+      - "The monitor pushes code to the instance; the instance sends email"
+      - "The monitor sends periodic health checks (pings), or listens for periodic heartbeat messages and assumes failure when none arrive within a predefined time"
+      - "The monitor asks the users; the users report it"
+      - "The monitor deletes the instance and waits"
+    answer: 1
+    explanation: |
+      Health checks are pull (the monitor asks), heartbeats are push (the instance reports). More advanced monitoring also watches the
+      error rate per host or the response time per host and treats an exceptionally high value as a failure.
+  - id: q8
+    prompt: |
+      A new version is deployed to all servers and the error rate jumps. Which recovery action does the lecture recommend, and which formula explains why recovery speed matters?
+    options:
+      - "Wait for users to complain; availability = MTBF x MTTR"
+      - "Automatically roll back to the previous stable version; availability = MTBF / (MTBF + MTTR), so a smaller MTTR raises availability whatever the failure rate"
+      - "Delete the logs; availability = uptime / downtime"
+      - "Add more features; availability is unrelated to recovery"
+    answer: 1
+    explanation: |
+      Rollback (going back to a version considered stable and correct) is the same idea as a database rollback applied to software
+      releases. The second availability formula shows that if each failure is detected and recovered faster than users notice, the
+      system has high availability regardless of how often failures occur. Restarting the instance and stopping traffic to it are the
+      other recovery actions in the lecture.

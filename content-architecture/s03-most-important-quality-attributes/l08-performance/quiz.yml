@@ -1,0 +1,94 @@
+questions:
+  - id: q1
+    prompt: |
+      How does the lecture define **response time**?
+    options:
+      - "The time our code spends processing a request"
+      - "The time between a client sending a request and receiving the response, made of processing time plus waiting time"
+      - "The number of requests the system completes per second"
+      - "The time from deployment until the first request is served"
+    answer: 1
+    explanation: |
+      Response time is what the client experiences: processing time (our code, databases and other components actively
+      working) plus waiting time (the request or response sitting in network wires, switches, gateways and software
+      queues). It is also called end-to-end latency. The number of requests per second is throughput, a different metric.
+  - id: q2
+    prompt: |
+      Which part of the response time do engineers most often forget to measure?
+    options:
+      - "Processing time inside our code"
+      - "Database query time"
+      - "Waiting time in network and software queues"
+      - "Garbage collection time"
+    answer: 2
+    explanation: |
+      Timers placed inside our own code only see the processing time. The waiting time happens before the code starts
+      (queued request) or after it ends (response in transit), so it never shows up on server-side graphs while the user
+      still feels it.
+  - id: q3
+    prompt: |
+      You design a service that ingests logs from thousands of servers and analyses them. Which performance metric matters most?
+    options:
+      - "Throughput: how much data it ingests and analyses per unit of time"
+      - "Response time of a single log line"
+      - "Average CPU temperature"
+      - "Number of engineers on the team"
+    answer: 0
+    explanation: |
+      The lecture's point is that response time is not the only performance metric. For a pipeline that processes a constant
+      stream, the amount of work or data handled per second (tasks per second, or bytes and megabytes per second) defines
+      performance. Response time matters most when a user waits on a request in the critical path.
+  - id: q4
+    prompt: |
+      Predict: a server handles one request at a time, each takes 10 ms of processing, and two requests arrive at the same instant.
+      Server-side timers report 10 ms for both. What does the second user actually experience, and what is the average response time?
+    options:
+      - "10 ms for both, average 10 ms"
+      - "15 ms for the second, average 12.5 ms"
+      - "20 ms for the second, average 20 ms"
+      - "20 ms for the second (10 ms waiting + 10 ms processing), average 15 ms"
+    answer: 3
+    explanation: |
+      The second request waits 10 ms in a queue while the first is processed, then needs 10 ms itself, so its response time is
+      20 ms. The average of 10 and 20 is 15 ms. The 10 ms on the server-side graph is only the processing time, which is
+      exactly the mistake the lecture warns about. Overload produces the same effect even when the server could in
+      principle handle several requests.
+  - id: q5
+    prompt: |
+      The 50th percentile (median) of the response times is 20 ms, but the 99th percentile is 400 ms. What does this tell you?
+    options:
+      - "Half the users wait more than 20 ms, and about 1 in 100 requests takes 400 ms or longer: a tail the median and the average hide"
+      - "Everything is fine because the median is low"
+      - "The measurement is wrong because the two numbers must be equal"
+      - "The system has exactly one slow server"
+    answer: 0
+    explanation: |
+      The x-th percentile is the value below which x percent of the samples fall. The slowest few percent form the **tail
+      latency**. A goal written as an average or median cannot see them, so goals must be written in percentiles, for
+      example "95th percentile under 30 ms" or "99th percentile under 30 ms".
+  - id: q6
+    prompt: |
+      A goal says "the 95th percentile of response times must be under 30 ms". What does it allow?
+    options:
+      - "Every request can be slower than 30 ms"
+      - "No request may ever exceed 30 ms"
+      - "Up to 5% of the requests may exceed 30 ms"
+      - "The average must be 30 ms"
+    answer: 2
+    explanation: |
+      95% of the requests must be under 30 ms, so the remaining 5% are allowed to be slower. A more aggressive goal such as
+      "30 ms at the 99th percentile" still leaves room for transient jitter: only 1% may exceed it. Asking for "never" is
+      the unfeasible kind of requirement from section 2.
+  - id: q7
+    prompt: |
+      A load test shows that response time stays flat until 3,000 requests per second and then climbs steeply. What is the most likely explanation?
+    options:
+      - "The network is faster at high load"
+      - "The users are getting more patient"
+      - "One or more resources (CPU, memory, connections, a software queue) are close to full utilisation at that point"
+      - "The load test client is broken"
+    answer: 2
+    explanation: |
+      The point where performance starts to get significantly worse is the **performance degradation point**. A steep
+      degradation usually means some resource is saturated: CPU near 100%, memory exhausted, too many connections or
+      I/O for the OS or network, or a queue at capacity. Finding that resource is how you decide what to fix or scale.

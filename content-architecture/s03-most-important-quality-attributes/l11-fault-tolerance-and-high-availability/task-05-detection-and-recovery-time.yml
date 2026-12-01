@@ -1,0 +1,22 @@
+id: detection-and-recovery-time
+title: How long is one failure?
+kind: calc
+difficulty: medium
+statement: |
+  Instances send a heartbeat every **5 seconds**. The monitoring service declares an instance failed once **15 seconds** pass
+  without a heartbeat (worst case, counted from the last heartbeat). It then removes the instance from the load balancer
+  immediately and a script restarts it, which takes **25 seconds**. Treat the time from the crash until the restart finishes as the
+  recovery time of one failure. A single instance with no redundancy fails on average once every 30 days.
+hints:
+  - "Recovery time = time to detect + time to recover."
+  - "Availability = MTBF / (MTBF + MTTR). Use seconds for both. 30 days = 2,592,000 seconds."
+  - "Yearly downtime = number of failures x recovery time."
+parts:
+  - { id: p1, label: "Worst-case time to detect and recover from one failure", unit: seconds, answer: 40, tolerance: 0.001 }
+  - { id: p2, label: "Availability of that single instance (MTBF 30 days)", unit: "%", answer: 99.9985, tolerance: 0.000001 }
+  - { id: p3, label: "Downtime in a year if it fails 12 times", unit: minutes, answer: 8, tolerance: 0.001 }
+explanation: |
+  15 s to detect plus 25 s to restart is 40 s. Availability is 2,592,000 / 2,592,040 = 99.9985%: even a very failure-prone component
+  reaches four nines when detection and recovery are automatic and quick (compare with doing it by hand in 2 hours). Twelve
+  failures a year cost 12 x 40 s = 8 minutes. With redundancy, clients would not even see those 40 seconds, because the other
+  instances serve the traffic meanwhile.

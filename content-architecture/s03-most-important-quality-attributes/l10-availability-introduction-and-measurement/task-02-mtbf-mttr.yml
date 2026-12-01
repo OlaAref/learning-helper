@@ -1,0 +1,17 @@
+id: mtbf-mttr
+title: Availability from MTBF and MTTR
+kind: calc
+difficulty: medium
+statement: |
+  A component fails on average every **720 hours** (MTBF). Use `availability = MTBF / (MTBF + MTTR)`.
+hints:
+  - "Keep the units equal: convert minutes to hours before dividing."
+  - "For the last part rearrange the formula: MTTR = MTBF x (1 - A) / A."
+parts:
+  - { id: p1, label: "Availability when it takes 2 hours on average to recover", unit: "%", answer: 99.723, tolerance: 0.000005 }
+  - { id: p2, label: "Availability when recovery is automated and takes 6 minutes on average", unit: "%", answer: 99.9861, tolerance: 0.000005 }
+  - { id: p3, label: "Mean time to recovery that gives exactly 99.99% availability", unit: minutes, answer: 4.3204, tolerance: 0.001 }
+explanation: |
+  720/722 = 99.723% and 720/720.1 = 99.9861%. Cutting recovery from 2 hours to 6 minutes moved the component from below three nines to
+  almost four nines without making it fail any less often. For 99.99% the whole detect-and-recover cycle must average about
+  4.32 minutes, which is why automatic failure detection and automatic recovery matter more than a perfect component.

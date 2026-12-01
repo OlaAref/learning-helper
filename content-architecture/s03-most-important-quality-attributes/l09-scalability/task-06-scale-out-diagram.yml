@@ -1,0 +1,42 @@
+id: scale-out-diagram
+title: Draw a horizontally scaled service
+kind: graph
+difficulty: medium
+statement: |
+  A single application server is at its degradation point. Draw the architecture after scaling **out**: clients must reach
+  several identical application servers that share one database, and adding another server later must not require changing the
+  clients. Losing one application server must not cut clients off from the data.
+hints:
+  - "Clients should not know how many application servers exist: put something between them."
+  - "Every application server needs a path to the data."
+components:
+  - { id: client, label: Client }
+  - { id: lb, label: Load balancer }
+  - { id: app, label: App server }
+  - { id: db, label: Database }
+rules:
+  - { type: has, component: app, min: 2, description: "At least two application servers" }
+  - { type: edge, from: client, to: lb, description: "Clients talk to a load balancer" }
+  - { type: every-incoming, component: app, from: lb, description: "Every application server receives its traffic from the load balancer" }
+  - { type: every-outgoing, component: app, to: db, description: "Every application server can reach the database" }
+  - { type: no-edge, from: client, to: app, description: "Clients never address an application server directly" }
+  - { type: no-edge, from: client, to: db, description: "Clients never talk to the database directly" }
+  - { type: no-spof, from: client, to: db, ignore: [ client, lb, db ], description: "Losing any single application server leaves clients a path to the database (the load balancer and the database are not judged here)" }
+solution:
+  nodes:
+    - { id: n1, type: client }
+    - { id: n2, type: lb }
+    - { id: n3, type: app }
+    - { id: n4, type: app }
+    - { id: n5, type: db }
+  edges:
+    - { from: n1, to: n2 }
+    - { from: n2, to: n3 }
+    - { from: n2, to: n4 }
+    - { from: n3, to: n5 }
+    - { from: n4, to: n5 }
+explanation: |
+  A load balancer hides the number of application servers, so instances can be added and removed without client changes. The
+  load balancer and the database are still single points of failure in this drawing; making them redundant is the topic of the
+  availability lectures and of the fault-tolerance diagram task. Scaling out the database itself is a bigger step (replication
+  and sharding) that the data storage section covers.

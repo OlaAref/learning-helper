@@ -1,0 +1,23 @@
+id: read-a-real-sla
+title: Read a real vendor SLA
+kind: checklist
+difficulty: easy
+statement: |
+  Open the SLA page of a service you use or plan to use (the lecture's list: AWS, Google Cloud, Microsoft Azure, GitHub Enterprise,
+  Atlassian). Pick one service and tick each item you could find an answer to in the document. Write the answers in your own notes.
+  This task is self-assessed.
+hints:
+  - "Look for sections called definitions, service credits, exclusions and how to file a claim."
+passMark: 6
+items:
+  - { id: c1, text: "The availability percentage promised for that service" }
+  - { id: c2, text: "The measurement period (month, quarter, year)" }
+  - { id: c3, text: "How downtime or an error is defined (for example the length of the failure interval and what counts as an error)" }
+  - { id: c4, text: "The exclusions (maintenance, customer-caused issues, force majeure and so on)" }
+  - { id: c5, text: "The remedy and how it scales with the shortfall (credit tiers)" }
+  - { id: c6, text: "What the customer must do to claim, and the deadline" }
+  - { id: c7, text: "The scope: per region, per resource or per account" }
+explanation: |
+  Reading a real SLA turns the lecture's three terms into concrete clauses: the promise (SLO-like figures), the measurement
+  (SLI definitions) and the remedy (the agreement). Compare what you found with the SLO you need for your own product: the dependency's
+  promised availability is a ceiling for yours unless you add redundancy across providers or regions.

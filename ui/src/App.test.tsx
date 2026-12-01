@@ -1,5 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { cleanup, render, screen } from '@testing-library/react'
+import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
+import {cleanup, render, screen} from '@testing-library/react'
 import App from './App'
 
 const json = (body: unknown) => Promise.resolve(new Response(JSON.stringify(body), { status: 200 }))
@@ -50,6 +50,9 @@ describe('App', () => {
     expect((screen.getByText('Open Notion Sync').closest('a') as HTMLAnchorElement).getAttribute('href')).toBe('#/notion')
     expect((screen.getByText('Open DB Practice Lab').closest('a') as HTMLAnchorElement).getAttribute('href')).toBe('#/db')
     expect((screen.getByText('Open Architecture Lab').closest('a') as HTMLAnchorElement).getAttribute('href')).toBe('#/arch')
+    expect((screen.getByText('Open DB Visual Lab').closest('a') as HTMLAnchorElement).getAttribute('href')).toBe('#/db-visual')
+    expect((screen.getByText('Open Architecture Visual Lab').closest('a') as HTMLAnchorElement).getAttribute('href')).toBe('#/arch-visual')
+    expect(screen.getAllByText('Runs in the browser').length).toBe(2)
     expect((await screen.findAllByText('Running')).length).toBe(2)
     expect(screen.getByText('Service not running')).toBeTruthy()
   })
@@ -79,5 +82,59 @@ describe('App', () => {
     expect(await screen.findByText('8. Performance', { selector: '.ellipsis' })).toBeTruthy()
     expect((screen.getByText('All projects').closest('a') as HTMLAnchorElement).getAttribute('href')).toBe('#/')
     expect(calls.some((u) => u.startsWith('/api/notion/') || u.startsWith('/api/db/'))).toBe(false)
+  })
+
+  it('opens DB Visual Lab without calling any service, with a way back', async () => {
+    const calls = mockBackend()
+    vi.stubGlobal('requestAnimationFrame', () => 0)
+    window.location.hash = '#/db-visual'
+    render(<App/>)
+    expect(await screen.findByText('Isolation & read phenomena')).toBeTruthy()
+    expect(window.location.hash).toBe('#/db-visual/isolation/1')
+    expect(screen.getByText('Two sessions, one table')).toBeTruthy()
+    expect(document.querySelector('svg.iso-stage')).toBeTruthy()
+    expect((screen.getByText('All projects').closest('a') as HTMLAnchorElement).getAttribute('href')).toBe('#/')
+    expect(calls).toEqual([])
+  })
+
+  it('opens a DB Visual Lab step from its URL and draws that step', async () => {
+    mockBackend()
+    vi.stubGlobal('requestAnimationFrame', () => 0)
+    window.location.hash = '#/db-visual/isolation/14'
+    render(<App/>)
+    expect(await screen.findByText('Isolation levels at a glance')).toBeTruthy()
+    expect(document.querySelectorAll('.matrix tbody tr').length).toBe(4)
+  })
+
+  it('opens the Architecture Visual Lab without calling any service, with a way back', async () => {
+    const calls = mockBackend()
+    vi.stubGlobal('requestAnimationFrame', () => 0)
+    window.location.hash = '#/arch-visual'
+    render(<App/>)
+    expect(await screen.findByText('Architectural drivers')).toBeTruthy()
+    expect(window.location.hash).toBe('#/arch-visual/l03-introduction-to-system-design-and-architectural-drivers/1')
+    expect((screen.getByText('All projects').closest('a') as HTMLAnchorElement).getAttribute('href')).toBe('#/')
+    expect(
+        (screen.getByText('Practise in Architecture Lab').closest('a') as HTMLAnchorElement).getAttribute('href'),
+    ).toBe('#/arch/lecture/s02-requirements-and-drivers/l03-introduction-to-system-design-and-architectural-drivers')
+    expect(calls).toEqual([])
+  })
+
+  it('draws each kind of Architecture Visual Lab diagram from its URL', async () => {
+    mockBackend()
+    vi.stubGlobal('requestAnimationFrame', () => 0)
+    const cases: [string, string][] = [
+      ['l03-introduction-to-system-design-and-architectural-drivers/2', '.bin'],
+      ['l04-feature-requirements-step-by-step-process/4', '.life'],
+      ['l09-scalability/3', '.node'],
+      ['l08-performance/3', '.av-stage.chart'],
+    ]
+    for (const [path, sel] of cases) {
+      window.location.hash = `#/arch-visual/${path}`
+      const {unmount} = render(<App/>)
+      await screen.findAllByText(/Step/)
+      expect(document.querySelector(sel), path).toBeTruthy()
+      unmount()
+    }
   })
 })

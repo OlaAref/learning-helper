@@ -1,0 +1,21 @@
+id: vertical-vs-horizontal
+title: Advantages and drawbacks
+kind: classify
+difficulty: medium
+statement: |
+  Sort each statement into the trade-off it describes.
+hints:
+  - "Ask: is this a good thing or a cost, and is it about one big machine or about many?"
+categories: [ "Vertical: advantage", "Vertical: drawback", "Horizontal: advantage", "Horizontal: drawback" ]
+items:
+  - { id: i1, text: "Almost any application benefits without code changes", category: "Vertical: advantage" }
+  - { id: i2, text: "There is a hard limit on how much one machine can be upgraded, reached quickly at internet scale", category: "Vertical: drawback" }
+  - { id: i3, text: "The system stays inherently centralised, so it cannot give high availability or fault tolerance", category: "Vertical: drawback" }
+  - { id: i4, text: "Virtually no limit: machines can be added and removed as the load changes", category: "Horizontal: advantage" }
+  - { id: i5, text: "A correctly designed system gets high availability and fault tolerance out of the box", category: "Horizontal: advantage" }
+  - { id: i6, text: "More complexity and coordination overhead, and some applications need significant code changes first", category: "Horizontal: drawback" }
+  - { id: i7, text: "Migrating to a stronger machine at peak and back to a weaker one later is simple, especially on rented cloud hardware", category: "Vertical: advantage" }
+explanation: |
+  Vertical scaling is simple but capped and centralised. Horizontal scaling removes the cap and enables fault tolerance but costs
+  complexity: the code must run as many instances and the instances must be coordinated. Most large systems use both: scale up
+  while it is cheap, scale out when the ceiling or the availability requirement demands it.

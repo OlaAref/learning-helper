@@ -1,10 +1,21 @@
-import { useEffect, useState, type ReactNode } from 'react'
-import type { Theme } from '../shared/theme'
-import { ArrowIcon, BigSyncIcon, DatabaseIcon, GridIcon, LayersIcon, MoonIcon, SunIcon } from '../shared/Icons'
-import { fetchServices, type ServiceStatus } from './api'
+import {type ReactNode, useEffect, useState} from 'react'
+import type {Theme} from '../shared/theme'
+import {
+  ArrowIcon,
+  BigSyncIcon,
+  CubeIcon,
+  DatabaseIcon,
+  GridIcon,
+  LayersIcon,
+  MoonIcon,
+  NetworkIcon,
+  SunIcon
+} from '../shared/Icons'
+import {fetchServices, type ServiceStatus} from './api'
 
 type Project = {
-  id: ServiceStatus['id']
+  /** A project without a service (runs in the browser) has no status from the gateway. */
+  id: ServiceStatus['id'] | 'db-visual' | 'arch-visual'
   href: string
   name: string
   description: string
@@ -40,6 +51,24 @@ const PROJECTS: Project[] = [
     screens: ['Overview', 'Lecture + quiz'],
     icon: <LayersIcon />,
   },
+  {
+    id: 'db-visual',
+    href: '#/db-visual',
+    name: 'DB Visual Lab',
+    description:
+        'Animated, step-through diagrams for Fundamentals of Database Engineering: watch two transactions race, packet by packet.',
+    screens: ['Isolation & read phenomena', 'Summary', 'Quiz'],
+    icon: <CubeIcon/>,
+  },
+  {
+    id: 'arch-visual',
+    href: '#/arch-visual',
+    name: 'Architecture Visual Lab',
+    description:
+        'Animated, step-through diagrams for Software Architecture & Design of Modern Large Scale Systems: watch systems scale, fail and recover.',
+    screens: ['Requirements & drivers', 'Quality attributes', 'Quizzes'],
+    icon: <NetworkIcon/>,
+  },
 ]
 
 export default function Home({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: () => void }) {
@@ -57,6 +86,7 @@ export default function Home({ theme, onToggleTheme }: { theme: Theme; onToggleT
   }, [])
 
   const statusOf = (id: Project['id']) => {
+    if (id === 'db-visual' || id === 'arch-visual') return <span className="chip ok">Runs in the browser</span>
     if (services === undefined) return null
     const up = services?.find((s) => s.id === id)?.up ?? false
     return up ? <span className="chip ok">Running</span> : <span className="chip warn">Service not running</span>

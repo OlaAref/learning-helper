@@ -1,0 +1,58 @@
+id: no-single-point-of-failure
+title: Design a fault tolerant service
+kind: graph
+difficulty: hard
+statement: |
+  Design a service where **no single machine failure** can cut clients off from the data. Besides the request path, include a
+  monitoring service that watches the application servers (traffic flows from the monitor to the servers it checks). The database
+  is replicated: keep at least two database nodes, and every application server can reach all of them.
+hints:
+  - "A component with a single instance on the path between client and data is a single point of failure."
+  - "Put at least two load balancers, two application servers and two database nodes in the diagram."
+  - "The monitoring service only needs outgoing connections to the application servers."
+components:
+  - { id: client, label: Client }
+  - { id: lb, label: Load balancer }
+  - { id: app, label: App server }
+  - { id: db, label: Database replica }
+  - { id: monitor, label: Monitoring service }
+rules:
+  - { type: has, component: lb, min: 2, description: "At least two load balancers" }
+  - { type: has, component: app, min: 2, description: "At least two application servers" }
+  - { type: has, component: db, min: 2, description: "At least two database replicas" }
+  - { type: has, component: monitor, min: 1, description: "A monitoring service is present" }
+  - { type: edge, from: client, to: lb, description: "Clients talk to a load balancer" }
+  - { type: every-incoming, component: app, from: lb, description: "Every application server is behind a load balancer" }
+  - { type: every-outgoing, component: app, to: db, description: "Every application server can reach the database" }
+  - { type: every-outgoing, component: monitor, to: app, description: "The monitoring service checks the application servers" }
+  - { type: no-edge, from: client, to: db, description: "Clients never talk to the database directly" }
+  - { type: no-spof, from: client, to: db, ignore: [ client ], description: "Removing any single machine (load balancer, application server or database node) still leaves clients a path to a database replica" }
+solution:
+  nodes:
+    - { id: n1, type: client }
+    - { id: n2, type: lb }
+    - { id: n3, type: lb }
+    - { id: n4, type: app }
+    - { id: n5, type: app }
+    - { id: n6, type: db }
+    - { id: n7, type: db }
+    - { id: n8, type: monitor }
+  edges:
+    - { from: n1, to: n2 }
+    - { from: n1, to: n3 }
+    - { from: n2, to: n4 }
+    - { from: n2, to: n5 }
+    - { from: n3, to: n4 }
+    - { from: n3, to: n5 }
+    - { from: n4, to: n6 }
+    - { from: n4, to: n7 }
+    - { from: n5, to: n6 }
+    - { from: n5, to: n7 }
+    - { from: n8, to: n4 }
+    - { from: n8, to: n5 }
+explanation: |
+  Every tier between the client and the data has at least two nodes, and each node of a tier connects to each node of the next, so
+  one failure can always be bypassed. The monitoring service is the detection part of the tactic: without it, a failed instance
+  would stay in rotation. This drawing does not show how the database replicas stay in sync (active-active or active-passive);
+  that choice is described in the lecture and, in depth, in Designing Data-Intensive Applications. A real monitoring service
+  must itself not become a single point of failure.

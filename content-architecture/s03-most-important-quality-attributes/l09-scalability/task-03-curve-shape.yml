@@ -1,0 +1,20 @@
+id: curve-shape
+title: Linear, sub-linear or negative?
+kind: classify
+difficulty: medium
+statement: |
+  For each situation decide which scalability curve it describes when resources are added.
+hints:
+  - "Negative means total capacity goes down although resources go up."
+categories: [ "Linear", "Sub-linear (diminishing returns)", "Negative (adding resources hurts)" ]
+items:
+  - { id: i1, text: "Doubling the stateless servers doubles the load the service can take before degrading", category: "Linear" }
+  - { id: i2, text: "Going from 4 to 8 nodes raises throughput only 40% because all nodes contend for one shared lock", category: "Sub-linear (diminishing returns)" }
+  - { id: i3, text: "The ninth node reduces total throughput because coordination traffic grows faster than the capacity it adds", category: "Negative (adding resources hurts)" }
+  - { id: i4, text: "Each extra shared-nothing instance serves its own 500 requests per second independently", category: "Linear" }
+  - { id: i5, text: "One leader handles all writes; extra followers add read capacity but no write capacity", category: "Sub-linear (diminishing returns)" }
+  - { id: i6, text: "Adding more threads to a heavily lock-contended data structure slows every thread down", category: "Negative (adding resources hurts)" }
+explanation: |
+  The lecture draws these three curves of work against resources. Linear is rare in practice; sub-linear is common; negative is
+  the case where managing and coordinating the extra resources costs more than they deliver. The design, not the number of
+  machines, decides which curve you get.

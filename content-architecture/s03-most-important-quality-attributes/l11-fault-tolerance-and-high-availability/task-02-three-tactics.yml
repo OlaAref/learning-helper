@@ -1,0 +1,23 @@
+id: three-tactics
+title: Prevention, detection or recovery?
+kind: classify
+difficulty: medium
+statement: |
+  Fault tolerance has three tactics. Place each measure under the one it belongs to.
+hints:
+  - "Prevention keeps a single failure from taking the system down. Detection finds the failure. Recovery gets the system back to normal."
+categories: [ "Failure prevention", "Failure detection & isolation", "Recovery" ]
+items:
+  - { id: i1, text: "Run three copies of the application on three different machines", category: "Failure prevention" }
+  - { id: i2, text: "A monitoring service sends a health check to every instance every few seconds", category: "Failure detection & isolation" }
+  - { id: i3, text: "Application instances send periodic heartbeat messages to a monitoring service", category: "Failure detection & isolation" }
+  - { id: i4, text: "Retry a failed request several times before giving up (time redundancy)", category: "Failure prevention" }
+  - { id: i5, text: "Automatically roll back to the previous version when the new one produces many errors", category: "Recovery" }
+  - { id: i6, text: "Restart an instance that crashed because of a software error", category: "Recovery" }
+  - { id: i7, text: "Keep several replicas of the database with the same data on different computers", category: "Failure prevention" }
+  - { id: i8, text: "Raise an alarm when the per-host error rate or response time becomes exceptionally high", category: "Failure detection & isolation" }
+explanation: |
+  Redundancy, whether replicas running on other machines (spatial) or repeated attempts (time), prevents a single failure from
+  being fatal. Health checks, heartbeats and metrics-based monitoring detect and isolate the faulty instance. Restart and
+  rollback restore the system. The lecture ties them together with the availability formula: detect and recover each failure faster
+  than users notice and availability stays high even if failures are frequent.

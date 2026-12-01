@@ -1,0 +1,21 @@
+id: sound-goals
+title: Spot the weak performance goal
+kind: classify
+difficulty: medium
+statement: |
+  A good goal is expressed in percentiles (tail latency), measures what the client perceives and names the load.
+  Sort these proposed goals.
+hints:
+  - "Averages and medians hide the tail; server-side timers hide the waiting time."
+categories: [ "Sound performance goal", "Weak performance goal" ]
+items:
+  - { id: i1, text: "95th percentile response time under 30 ms at 1,000 requests per second", category: "Sound performance goal" }
+  - { id: i2, text: "Average response time under 30 ms", category: "Weak performance goal" }
+  - { id: i3, text: "99th percentile under 100 ms, measured from the client and including queueing", category: "Sound performance goal" }
+  - { id: i4, text: "Code execution time per request under 10 ms, measured by server-side timers only", category: "Weak performance goal" }
+  - { id: i5, text: "Median response time of 20 ms", category: "Weak performance goal" }
+  - { id: i6, text: "Ingest at least 50,000 events per second sustained for one hour, with 99th percentile ingest latency under 1 second", category: "Sound performance goal" }
+explanation: |
+  Averages and medians say nothing about the slowest users (the tail latency). Server-side timers miss the waiting time in
+  queues, so they can look healthy while users suffer. A sound goal names a percentile, is measured as the client sees
+  it, and states the load it applies to; for a stream-processing system it also states a throughput.

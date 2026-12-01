@@ -1,0 +1,104 @@
+questions:
+  - id: q1
+    prompt: |
+      How does the lecture define **scalability**?
+    options:
+      - "How fast a single request is processed"
+      - "The measure of a system's ability to handle a growing amount of work in an easy and cost-effective way by adding resources"
+      - "The ability to run on any operating system"
+      - "The number of features a system supports"
+    answer: 1
+    explanation: |
+      Scalability is about the relationship between added resources (and the effort and money to add them) and the extra work
+      the system can handle. The lecture's intuition: two teams with the same budget upgrade two designs, and the design that
+      takes much more load before degrading is the more scalable one.
+  - id: q2
+    prompt: |
+      You double the resources of a system and the load it handles before degrading goes up by only 40%. What kind of scalability is this?
+    options:
+      - "Full linear scalability"
+      - "Sub-linear scalability: each added resource contributes less than the previous one"
+      - "Negative scalability"
+      - "No scalability is involved because the system still works"
+    answer: 1
+    explanation: |
+      Linear scalability (double the resources, double the work) is the optimistic case and is hard to achieve in practice.
+      Typical systems are sub-linear because of coordination overhead. The worst case is when adding resources makes the system
+      slower, because the overhead of managing and coordinating them outweighs what they add.
+  - id: q3
+    prompt: |
+      Which of these is **vertical** scaling?
+    options:
+      - "Running 10 instances of the service behind a load balancer"
+      - "Splitting a monolith into services owned by different teams"
+      - "Moving the database to a machine with more RAM, a faster CPU and bigger disks"
+      - "Adding two database replicas on different machines"
+    answer: 2
+    explanation: |
+      Vertical scaling (scaling up) upgrades the resources of a single machine. Adding instances on other machines is horizontal
+      scaling (scaling out), and splitting the code base so that teams do not block each other is the third, organisational dimension.
+  - id: q4
+    prompt: |
+      Which is a genuine **advantage of vertical scaling** according to the lecture?
+    options:
+      - "Almost any application benefits without code changes, and migration to a bigger or smaller machine is simple"
+      - "It has no upper limit"
+      - "It gives high availability out of the box"
+      - "It removes the need for coordination between machines"
+    answer: 0
+    explanation: |
+      If the bottleneck is the CPU, a faster CPU fixes it with no special changes, and in the cloud you can move to a stronger machine
+      at peak and back to a weaker one when traffic drops. The drawbacks are the hard ceiling on how far you can upgrade one
+      machine, and that the result is an inherently centralised system, which cannot give high availability or fault tolerance.
+      (Designing Data-Intensive Applications adds that cost also grows faster than linearly with machine size.)
+  - id: q5
+    prompt: |
+      A team runs everything on one very powerful machine and says "we will never need more than one". What is the biggest problem the lecture points at?
+    options:
+      - "Powerful machines cannot run modern software"
+      - "There is a limit to upgrading, and one machine is a centralised single point of failure that cannot give high availability"
+      - "The machine will be too fast"
+      - "Vertical scaling always costs less than horizontal scaling"
+    answer: 1
+    explanation: |
+      On internet scale the upgrade ceiling is reached quickly. More importantly, a single machine failing takes the whole system
+      down, which connects scalability to the next quality attributes: availability and fault tolerance.
+  - id: q6
+    prompt: |
+      What is the main disadvantage of **horizontal scaling**?
+    options:
+      - "It has a hard upper limit"
+      - "It can never be cost effective"
+      - "Complexity and coordination overhead between instances, and some applications need significant code changes to run as multiple instances"
+      - "It makes the system less available"
+    answer: 2
+    explanation: |
+      Once an application is changed to run as a group of instances, adding or removing instances needs no further changes and the
+      limit is virtually gone. The price is paid in complexity: keeping instances consistent, spreading load and coordinating work.
+      The course returns to those challenges when it covers building blocks and patterns.
+  - id: q7
+    prompt: |
+      A 12-person team works on one monolithic code base. Adding 6 more engineers makes the team deliver *less*. Which explanation matches the lecture?
+    options:
+      - "New engineers always write worse code"
+      - "Meetings, merge conflicts, onboarding effort, slow testing without isolation and risky big releases grow faster than the added capacity"
+      - "Hardware must be vertically scaled first"
+      - "The database is the bottleneck"
+    answer: 1
+    explanation: |
+      This is team or organisational scalability. With one big code base everyone steps on each other's toes. Less frequent releases make
+      each release riskier and bigger, which makes things worse. Splitting into modules or libraries helps, but they are still
+      one service released together; separate services with their own code base, stack and release schedule, talking over loosely
+      coupled protocols, scale the organisation best, at a cost covered later in the course.
+  - id: q8
+    prompt: |
+      Predict: a system is already scaled horizontally to 20 instances and scaled up on its database. The company hires 30 more engineers into the same code base. Which statement is correct?
+    options:
+      - "The dimensions are orthogonal: performance scaling does not fix team scaling, so productivity can still degrade"
+      - "Horizontal scaling automatically scales the team"
+      - "Team scalability only matters for small companies"
+      - "Vertical and horizontal scaling cannot be combined"
+    answer: 0
+    explanation: |
+      The three dimensions (vertical, horizontal, team) are orthogonal. A system can scale on one, two or all three. Machines and engineers
+      are different resources, so scaling performance does not scale engineering velocity.

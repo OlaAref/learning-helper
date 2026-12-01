@@ -1,0 +1,1882 @@
+/* Styles for this feature only: every rule is nested under .f-arch-visual (keyframes are global, prefixed av-) */
+.f-arch-visual {
+    /* app tokens: --bg --side --card --panel --line --line2 --ink --ink2 --ink3 --muted --sel --acc (shared.css) */
+    --mono: 'JetBrains Mono', ui-monospace, Consolas, Menlo, monospace;
+    --sans: 'Inter', system-ui, sans-serif;
+
+    &.lt {
+        --faint: #b3ada1;
+        --c1: #1d776a;
+        --c1-bg: #e1f0ec;
+        --c2: #c4532f;
+        --c2-bg: #f8e6dd;
+        --c3: #5a4dba;
+        --c3-bg: #ebe8fb;
+        --t2: #c4532f;
+        --bad: #b3261e;
+        --bad-bg: #fbe6e2;
+        --good: #2f7a48;
+        --good-bg: #e3f1e6;
+        --warn: #b07a08;
+        --warn-bg: #f8edcf;
+        --info: #31506d;
+        --info-bg: #e5ecf2;
+        --screen: #fbf7ef;
+        --shadow: #6b5236;
+        --shadow-o: 0.24;
+        --grid: #e4dfd4;
+        --card-shadow: rgb(80 55 25 / 0.12);
+        --c1-top: #86d3c5;
+        --c1-left: #3d9f90;
+        --c1-right: #236a5f;
+        --c3-top: #cbc3f6;
+        --c3-left: #7f71e0;
+        --c3-right: #5a4dba;
+        --c4-top: #cddcf4;
+        --c4-left: #86a3d8;
+        --c4-right: #5b79b2;
+        --c5-top: #f7d993;
+        --c5-left: #dba634;
+        --c5-right: #a97b14;
+        --c6-top: #aee0bd;
+        --c6-left: #52a96f;
+        --c6-right: #317e4c;
+        --svc-a-top: #86d3c5;
+        --svc-a-left: #3d9f90;
+        --svc-a-right: #236a5f;
+        --svc-b-top: #cbc3f6;
+        --svc-b-left: #7f71e0;
+        --svc-b-right: #5a4dba;
+        --svc-c-top: #f4b196;
+        --svc-c-left: #d9734d;
+        --svc-c-right: #9e4628;
+        --ext-top: #e4dfd5;
+        --ext-left: #b6ae9f;
+        --ext-right: #8e8677;
+        --q-top: #ece2cd;
+        --q-left: #cbb991;
+        --q-right: #a1906a;
+        --mon-top: #57514a;
+        --mon-left: #46413b;
+        --mon-right: #36322d;
+    }
+
+    &.dk {
+        --faint: #5f5b52;
+        --c1: #4cb5a3;
+        --c1-bg: #17302b;
+        --c2: #ec7c57;
+        --c2-bg: #3a2219;
+        --c3: #a99cf0;
+        --c3-bg: #262245;
+        --t2: #ec7c57;
+        --bad: #f07568;
+        --bad-bg: #3b1e1a;
+        --good: #6dc38b;
+        --good-bg: #1b3224;
+        --warn: #e2ad3b;
+        --warn-bg: #3a2f14;
+        --info: #a6c4e2;
+        --info-bg: #1d2934;
+        --screen: #1b1915;
+        --shadow: #000;
+        --shadow-o: 0.55;
+        --grid: #2c2b27;
+        --card-shadow: rgb(0 0 0 / 0.35);
+        --c1-top: #63c3b2;
+        --c1-left: #2e8a7b;
+        --c1-right: #18544b;
+        --c3-top: #a99cf0;
+        --c3-left: #6a5bd0;
+        --c3-right: #463a9e;
+        --c4-top: #a9bfe6;
+        --c4-left: #6f8dc4;
+        --c4-right: #4f6ca3;
+        --c5-top: #efc766;
+        --c5-left: #c48f1f;
+        --c5-right: #8e650c;
+        --c6-top: #8fd3a6;
+        --c6-left: #3f9460;
+        --c6-right: #286b3f;
+        --svc-a-top: #63c3b2;
+        --svc-a-left: #2e8a7b;
+        --svc-a-right: #18544b;
+        --svc-b-top: #a99cf0;
+        --svc-b-left: #6a5bd0;
+        --svc-b-right: #463a9e;
+        --svc-c-top: #f29472;
+        --svc-c-left: #c45b37;
+        --svc-c-right: #80371e;
+        --ext-top: #8f887c;
+        --ext-left: #6c665b;
+        --ext-right: #514c43;
+        --q-top: #a8997a;
+        --q-left: #7f7258;
+        --q-right: #5f5541;
+        --mon-top: #3a3631;
+        --mon-left: #2c2925;
+        --mon-right: #22201c;
+    }
+
+    /* Sidebar: same as the other projects */
+
+    .muted {
+        color: var(--muted)
+    }
+
+    .small {
+        font-size: 12px
+    }
+
+    .ellipsis {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap
+    }
+
+    .label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: var(--muted)
+    }
+
+    .sidebar {
+        width: 300px;
+        flex: none;
+        background: var(--side);
+        border-right: 1px solid var(--line);
+        padding: 16px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        height: 100vh;
+        position: sticky;
+        top: 0
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 4px 8px;
+        text-decoration: none;
+        color: var(--ink)
+    }
+
+    .brandtext {
+        display: flex;
+        flex-direction: column
+    }
+
+    .brandname {
+        font-size: 14px;
+        font-weight: 600
+    }
+
+    .tree {
+        flex: 1;
+        overflow: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 2px
+    }
+
+    .sectionlabel {
+        padding: 12px 8px 4px
+    }
+
+    .navrow {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 34px;
+        padding: 0 8px;
+        border-radius: 6px;
+        font-size: 13px;
+        text-decoration: none;
+        color: var(--ink)
+    }
+
+    a.navrow:hover {
+        background: var(--sel)
+    }
+
+    .navrow.selected {
+        background: var(--sel);
+        font-weight: 600
+    }
+
+    .navrow.soon {
+        color: var(--muted)
+    }
+
+    .navrow.soon em {
+        font-size: 12px
+    }
+
+    .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 99px;
+        display: inline-block;
+        flex: none;
+        background: var(--line2)
+    }
+
+    .dot.ok {
+        background: var(--acc)
+    }
+
+    .parts {
+        list-style: none;
+        margin: 4px 0 8px 12px;
+        padding: 0;
+        border-left: 1px solid var(--line)
+    }
+
+    .parts a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 30px;
+        padding: 0 8px 0 12px;
+        margin-left: -1px;
+        border-left: 2px solid transparent;
+        font-size: 13px;
+        color: var(--muted);
+        text-decoration: none
+    }
+
+    .parts a:hover {
+        color: var(--ink)
+    }
+
+    .parts a.here {
+        color: var(--ink);
+        font-weight: 600;
+        border-left-color: var(--t2)
+    }
+
+    .parts .dot {
+        width: 6px;
+        height: 6px
+    }
+
+    .sidefoot {
+        border-top: 1px solid var(--line);
+        padding: 12px 8px 0
+    }
+
+    .link {
+        border: 0;
+        background: transparent;
+        padding: 0;
+        text-align: left;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--acc);
+        text-decoration: none
+    }
+
+    .link:hover {
+        text-decoration: underline
+    }
+
+    /* Page */
+
+    .main {
+        flex: 1;
+        min-width: 0
+    }
+
+    .vpage {
+        padding: 28px 40px 36px;
+        max-width: 1360px
+    }
+
+    code, kbd {
+        font-family: var(--mono);
+        font-size: .86em
+    }
+
+    .narrative code, .callout code {
+        background: var(--sel);
+        padding: .08em .36em;
+        border-radius: 5px
+    }
+
+    kbd {
+        border: 1px solid var(--line2);
+        border-bottom-width: 2px;
+        border-radius: 5px;
+        padding: 0 .4em;
+        background: var(--card)
+    }
+
+    .icon {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none
+    }
+
+    .tool-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 36px;
+        min-width: 36px;
+        padding: 0 14px;
+        border: 1px solid var(--line2);
+        border-radius: 8px;
+        background: var(--card);
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer
+    }
+
+    .tool-btn:hover {
+        background: var(--sel)
+    }
+
+    .tool-btn--icon {
+        padding: 0
+    }
+
+    .tool-btn.is-disabled {
+        opacity: .4;
+        pointer-events: none
+    }
+
+    .stage__head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 20px
+    }
+
+    .kicker {
+        color: var(--t2);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: .08em;
+        text-transform: uppercase
+    }
+
+    .pagetitle {
+        margin: 4px 0 0;
+        font-size: 32px;
+        line-height: 1.15;
+        font-weight: 700;
+        letter-spacing: -.02em
+    }
+
+    .stage__count {
+        color: var(--muted);
+        font-size: 13px;
+        white-space: nowrap
+    }
+
+    .stage__count strong {
+        color: var(--ink)
+    }
+
+    .stage__grid {
+        display: grid;
+        grid-template-columns:minmax(250px, 300px) minmax(0, 1fr);
+        gap: 28px;
+        align-items: start
+    }
+
+    .narrative {
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--ink2)
+    }
+
+    .narrative h2 {
+        margin: 2px 0 12px;
+        font-size: 20px;
+        line-height: 1.3;
+        color: var(--ink)
+    }
+
+    .narrative p, .narrative ul {
+        margin: 0 0 12px
+    }
+
+    .narrative ul {
+        padding-left: 18px
+    }
+
+    .narrative li {
+        margin-bottom: 6px
+    }
+
+    .tx {
+        display: inline-block;
+        padding: 0 7px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.7
+    }
+
+    .tx--t1 {
+        color: var(--t1);
+        background: var(--t1-bg)
+    }
+
+    .tx--t2 {
+        color: var(--t2);
+        background: var(--t2-bg)
+    }
+
+    .callout {
+        margin-top: 16px;
+        padding: 11px 14px;
+        border-radius: 10px;
+        border-left: 3px solid;
+        font-size: 14px;
+        animation: av-fade-up .4s .25s both
+    }
+
+    .callout--bad {
+        background: var(--bad-bg);
+        border-color: var(--bad)
+    }
+
+    .callout--bad strong {
+        color: var(--bad)
+    }
+
+    .callout--good {
+        background: var(--good-bg);
+        border-color: var(--good)
+    }
+
+    .callout--info {
+        background: var(--info-bg);
+        border-color: var(--info)
+    }
+
+    .figure {
+        min-width: 0;
+        margin: 0;
+        padding: 16px 18px 18px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: 0 12px 32px -20px var(--card-shadow)
+    }
+
+    .figure__bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: 12px;
+        margin-bottom: 6px;
+        border-bottom: 1px dashed var(--line)
+    }
+
+    .figure__label {
+        color: var(--muted);
+        font-size: 12px
+    }
+
+    .level {
+        padding: 2px 8px;
+        border-radius: 6px;
+        background: var(--sel);
+        font-weight: 600
+    }
+
+
+    .stage__side {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px
+    }
+
+    .practice {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--acc);
+        text-decoration: none
+    }
+
+    .practice:hover {
+        text-decoration: underline
+    }
+
+    .callout--info code, .callout--bad code {
+        background: transparent
+    }
+
+    .figure__tools {
+        display: flex;
+        gap: 6px;
+        margin-left: auto;
+    }
+
+    .figure__tools .tool-btn--icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .tool-btn.is-on {
+        border-color: var(--t2);
+        color: var(--t2);
+    }
+
+    .figure__keys {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 5px;
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 11.5px;
+    }
+
+    .figure__keys kbd {
+        font-size: 10.5px;
+    }
+
+    .figure__keys kbd + kbd {
+        margin-left: -2px;
+    }
+
+
+    /* ── Stages (shared) ─────────────────────────────────── */
+
+    .av-stage {
+        display: block;
+        width: 100%;
+        height: auto;
+        font-family: var(--sans)
+    }
+
+    .pill rect {
+        fill: var(--card);
+        stroke: var(--line2);
+        stroke-width: 1.1
+    }
+
+    .pill text {
+        font-size: 12px;
+        font-weight: 500;
+        fill: var(--ink)
+    }
+
+    .pill text.mono {
+        font-family: var(--mono);
+        font-size: 11.5px;
+        font-weight: 600
+    }
+
+    .pill.tone-bad rect, .pill.note.tone-bad rect {
+        fill: var(--bad-bg);
+        stroke: var(--bad)
+    }
+
+    .pill.tone-bad text {
+        fill: var(--bad)
+    }
+
+    .pill.tone-good rect {
+        fill: var(--good-bg);
+        stroke: var(--good)
+    }
+
+    .pill.tone-good text {
+        fill: var(--good)
+    }
+
+    .pill.tone-warn rect {
+        fill: var(--warn-bg);
+        stroke: var(--warn)
+    }
+
+    .pill.tone-warn text {
+        fill: var(--warn)
+    }
+
+    .pill.tone-info rect {
+        fill: var(--info-bg);
+        stroke: var(--info)
+    }
+
+    .pill.tone-info text {
+        fill: var(--info)
+    }
+
+    .burst {
+        fill: none;
+        stroke: var(--c1);
+        stroke-width: 2.5
+    }
+
+    .burst.tone-bad {
+        stroke: var(--bad)
+    }
+
+    .burst.tone-good {
+        stroke: var(--good)
+    }
+
+    .burst.tone-warn {
+        stroke: var(--warn)
+    }
+
+    .arrowhead {
+        fill: var(--c1)
+    }
+
+    .arrowhead.c2 {
+        fill: var(--c2)
+    }
+
+    .arrowhead.bad {
+        fill: var(--bad)
+    }
+
+    .packet__dot {
+        fill: var(--c1);
+        stroke: var(--card);
+        stroke-width: 2
+    }
+
+    .packet__halo {
+        fill: var(--c1);
+        opacity: .45
+    }
+
+    .packet.res .packet__dot, .packet.res .packet__halo {
+        fill: var(--c2)
+    }
+
+    .packet.tone-bad .packet__dot, .packet.tone-bad .packet__halo {
+        fill: var(--bad)
+    }
+
+    .packet.tone-warn .packet__dot, .packet.tone-warn .packet__halo {
+        fill: var(--warn)
+    }
+
+    .packet.tone-good .packet__dot, .packet.tone-good .packet__halo {
+        fill: var(--good)
+    }
+
+    .packet.beat .packet__dot, .packet.beat .packet__halo {
+        fill: var(--warn)
+    }
+
+    .packet.beat.lost .packet__dot {
+        fill: var(--bad)
+    }
+
+    .packet__pill rect {
+        stroke: var(--c1)
+    }
+
+    .packet.res .packet__pill rect {
+        stroke: var(--c2)
+    }
+
+    .packet.res .packet__pill text {
+        fill: var(--c2)
+    }
+
+    .packet.tone-bad .packet__pill rect {
+        stroke: var(--bad);
+        fill: var(--bad-bg)
+    }
+
+    .packet.tone-bad .packet__pill text {
+        fill: var(--bad)
+    }
+
+    /* ── Topology ─────────────────────────────────────────── */
+
+    .floor__plate {
+        fill: none
+    }
+
+    .floor__grid line {
+        stroke: var(--grid);
+        stroke-width: 1
+    }
+
+    .shadow {
+        fill: var(--shadow);
+        opacity: var(--shadow-o)
+    }
+
+    .blk-c1__top {
+        fill: var(--c1-top)
+    }
+
+    .blk-c1__left {
+        fill: var(--c1-left)
+    }
+
+    .blk-c1__right {
+        fill: var(--c1-right)
+    }
+
+    .blk-c3__top {
+        fill: var(--c3-top)
+    }
+
+    .blk-c3__left {
+        fill: var(--c3-left)
+    }
+
+    .blk-c3__right {
+        fill: var(--c3-right)
+    }
+
+    .blk-c4__top {
+        fill: var(--c4-top)
+    }
+
+    .blk-c4__left {
+        fill: var(--c4-left)
+    }
+
+    .blk-c4__right {
+        fill: var(--c4-right)
+    }
+
+    .blk-c5__top {
+        fill: var(--c5-top)
+    }
+
+    .blk-c5__left {
+        fill: var(--c5-left)
+    }
+
+    .blk-c5__right {
+        fill: var(--c5-right)
+    }
+
+    .blk-c6__top {
+        fill: var(--c6-top)
+    }
+
+    .blk-c6__left {
+        fill: var(--c6-left)
+    }
+
+    .blk-c6__right {
+        fill: var(--c6-right)
+    }
+
+    .blk-svc-a__top {
+        fill: var(--svc-a-top)
+    }
+
+    .blk-svc-a__left {
+        fill: var(--svc-a-left)
+    }
+
+    .blk-svc-a__right {
+        fill: var(--svc-a-right)
+    }
+
+    .blk-svc-b__top {
+        fill: var(--svc-b-top)
+    }
+
+    .blk-svc-b__left {
+        fill: var(--svc-b-left)
+    }
+
+    .blk-svc-b__right {
+        fill: var(--svc-b-right)
+    }
+
+    .blk-svc-c__top {
+        fill: var(--svc-c-top)
+    }
+
+    .blk-svc-c__left {
+        fill: var(--svc-c-left)
+    }
+
+    .blk-svc-c__right {
+        fill: var(--svc-c-right)
+    }
+
+    .blk-ext__top {
+        fill: var(--ext-top)
+    }
+
+    .blk-ext__left {
+        fill: var(--ext-left)
+    }
+
+    .blk-ext__right {
+        fill: var(--ext-right)
+    }
+
+    .blk-q__top {
+        fill: var(--q-top)
+    }
+
+    .blk-q__left {
+        fill: var(--q-left)
+    }
+
+    .blk-q__right {
+        fill: var(--q-right)
+    }
+
+    .blk-mon__top {
+        fill: var(--mon-top)
+    }
+
+    .blk-mon__left {
+        fill: var(--mon-left)
+    }
+
+    .blk-mon__right {
+        fill: var(--mon-right)
+    }
+
+    .screen {
+        fill: var(--screen)
+    }
+
+    .code line {
+        stroke: var(--c1);
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        opacity: .75
+    }
+
+    .glyph line {
+        stroke: #fff;
+        stroke-width: 3;
+        stroke-linecap: round;
+        opacity: .9
+    }
+
+    .slots line {
+        stroke: rgb(0 0 0 / .22);
+        stroke-width: 2
+    }
+
+    .led {
+        fill: #4ade80
+    }
+
+    .pulse {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 2.2;
+        stroke-linejoin: round
+    }
+
+    .slot {
+        fill: rgb(0 0 0 / .14)
+    }
+
+    .slot.on {
+        fill: var(--c2)
+    }
+
+    .cyl__side {
+        fill: var(--c4-left)
+    }
+
+    .cyl__top {
+        fill: var(--c4-top);
+        stroke: var(--c4-right);
+        stroke-width: .8
+    }
+
+    .cyl__rim {
+        fill: none;
+        stroke: var(--c4-right);
+        opacity: .7
+    }
+
+    .node.is-down .node__body {
+        opacity: .35;
+        filter: grayscale(1)
+    }
+
+    .node.is-down .led {
+        fill: var(--bad)
+    }
+
+    .node.is-standby .node__body {
+        opacity: .5
+    }
+
+    .cross circle {
+        fill: var(--bad)
+    }
+
+    .cross path {
+        stroke: #fff;
+        stroke-width: 3;
+        stroke-linecap: round
+    }
+
+    .meter__track {
+        fill: var(--sel)
+    }
+
+    .meter__fill {
+        fill: var(--good)
+    }
+
+    .meter__fill.warm {
+        fill: var(--warn)
+    }
+
+    .meter__fill.hot {
+        fill: var(--bad)
+    }
+
+    .meter__text {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        font-weight: 600;
+        fill: var(--muted)
+    }
+
+    .badge__pill rect {
+        fill: var(--ink);
+        stroke: none
+    }
+
+    .badge__pill text {
+        fill: var(--bg)
+    }
+
+    .link {
+        stroke: var(--line2);
+        stroke-width: 2.4;
+        stroke-linecap: round;
+        transition: stroke .2s
+    }
+
+    .link.dashed {
+        stroke-dasharray: 5 6
+    }
+
+    .link.dead {
+        stroke: var(--bad);
+        opacity: .4;
+        stroke-dasharray: 3 6
+    }
+
+    .link.is-live {
+        stroke: var(--c1);
+        stroke-dasharray: 7 6;
+        animation: av-dash .6s linear infinite
+    }
+
+    .chip rect {
+        fill: var(--card);
+        stroke: var(--line2)
+    }
+
+    .chip__label {
+        font-size: 11px;
+        font-weight: 500;
+        fill: var(--muted)
+    }
+
+    .chip__value {
+        font-family: var(--mono);
+        font-size: 14px;
+        font-weight: 700;
+        fill: var(--ink)
+    }
+
+    .chip.tone-bad rect {
+        fill: var(--bad-bg);
+        stroke: var(--bad)
+    }
+
+    .chip.tone-bad .chip__value {
+        fill: var(--bad)
+    }
+
+    .chip.tone-good rect {
+        fill: var(--good-bg);
+        stroke: var(--good)
+    }
+
+    .chip.tone-good .chip__value {
+        fill: var(--good)
+    }
+
+    .chip.tone-warn rect {
+        fill: var(--warn-bg);
+        stroke: var(--warn)
+    }
+
+    .chip.tone-warn .chip__value {
+        fill: var(--warn)
+    }
+
+    .chip.tone-info rect {
+        fill: var(--info-bg);
+        stroke: var(--info)
+    }
+
+    /* ── Sequence ─────────────────────────────────────────── */
+
+    .life__line {
+        stroke: var(--line2);
+        stroke-dasharray: 4 5
+    }
+
+    .life__box {
+        fill: var(--card);
+        stroke: var(--line2);
+        filter: drop-shadow(0 4px 8px var(--card-shadow))
+    }
+
+    .life__dot {
+        fill: var(--c1)
+    }
+
+    .life--actor .life__dot {
+        fill: var(--c2)
+    }
+
+    .life--server .life__dot {
+        fill: var(--c4-left)
+    }
+
+    .life--client .life__dot {
+        fill: var(--c3)
+    }
+
+    .life__label {
+        font-size: 13px;
+        font-weight: 600;
+        fill: var(--ink)
+    }
+
+    .smsg .arrow {
+        stroke: var(--c1);
+        stroke-width: 2
+    }
+
+    .smsg.reply .arrow {
+        stroke: var(--c2);
+        stroke-dasharray: 6 5
+    }
+
+    .smsg.tone-bad .arrow {
+        stroke: var(--bad)
+    }
+
+    .smsg.tone-bad .mlabel {
+        fill: var(--bad)
+    }
+
+    .mlabel {
+        font-size: 12.5px;
+        font-weight: 500;
+        fill: var(--ink)
+    }
+
+    .ms {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        font-weight: 600;
+        fill: var(--muted)
+    }
+
+    .sself .act {
+        fill: var(--c1-bg);
+        stroke: var(--c1)
+    }
+
+    .sself.tone-warn .act {
+        fill: var(--warn-bg);
+        stroke: var(--warn)
+    }
+
+    .slabel {
+        font-size: 12px;
+        font-weight: 500;
+        fill: var(--ink2)
+    }
+
+    .snote rect {
+        fill: var(--sel)
+    }
+
+    .snote text {
+        font-size: 12.5px;
+        font-weight: 600;
+        fill: var(--ink)
+    }
+
+    .snote.tone-bad rect {
+        fill: var(--bad-bg)
+    }
+
+    .snote.tone-bad text {
+        fill: var(--bad)
+    }
+
+    .snote.tone-good rect {
+        fill: var(--good-bg)
+    }
+
+    .snote.tone-good text {
+        fill: var(--good)
+    }
+
+    .snote.tone-warn rect {
+        fill: var(--warn-bg)
+    }
+
+    .snote.tone-warn text {
+        fill: var(--warn)
+    }
+
+    .snote.tone-info rect {
+        fill: var(--info-bg)
+    }
+
+    .snote.tone-info text {
+        fill: var(--info)
+    }
+
+    .sdot {
+        fill: var(--c1)
+    }
+
+    .sdot.reply {
+        fill: var(--c2)
+    }
+
+    .sdot.tone-bad {
+        fill: var(--bad)
+    }
+
+    .api__pill rect {
+        fill: var(--ink);
+        stroke: none
+    }
+
+    .api__pill text {
+        fill: var(--bg)
+    }
+
+    .clock__box {
+        fill: var(--card);
+        stroke: var(--line2)
+    }
+
+    .clock__label {
+        font-size: 11px;
+        font-weight: 500;
+        fill: var(--muted)
+    }
+
+    .clock__value {
+        font-family: var(--mono);
+        font-size: 18px;
+        font-weight: 700;
+        fill: var(--ink)
+    }
+
+    .clock__goal {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        fill: var(--muted)
+    }
+
+    .clock__track {
+        fill: var(--sel)
+    }
+
+    .clock__fill {
+        fill: var(--good)
+    }
+
+    .clock.over .clock__fill {
+        fill: var(--bad)
+    }
+
+    .clock.over .clock__value {
+        fill: var(--bad)
+    }
+
+    .clock.over .clock__box {
+        stroke: var(--bad);
+        fill: var(--bad-bg)
+    }
+
+    /* ── Sorting board ────────────────────────────────────── */
+
+    .slot__box {
+        fill: none;
+        stroke: var(--line2);
+        stroke-width: 1.5;
+        stroke-dasharray: 6 6
+    }
+
+    .slot__hint {
+        font-size: 13px;
+        font-weight: 500;
+        fill: var(--muted)
+    }
+
+    .bin__box {
+        fill: var(--panel);
+        stroke: var(--line);
+        transition: stroke .2s
+    }
+
+    .bin__box.is-hit {
+        stroke: var(--c1);
+        stroke-width: 2
+    }
+
+    .bin__label {
+        font-size: 14px;
+        font-weight: 700;
+        fill: var(--ink)
+    }
+
+    .bin__hint {
+        font-size: 12px;
+        fill: var(--muted)
+    }
+
+    .card__box {
+        fill: var(--card);
+        stroke: var(--line2);
+        filter: drop-shadow(0 4px 8px var(--card-shadow))
+    }
+
+    .card__text {
+        font-size: 13.5px;
+        font-weight: 500;
+        fill: var(--ink)
+    }
+
+    .card.tone-bad .card__box {
+        fill: var(--bad-bg);
+        stroke: var(--bad)
+    }
+
+    .card.tone-good .card__box {
+        fill: var(--good-bg);
+        stroke: var(--good)
+    }
+
+    .card.tone-warn .card__box {
+        fill: var(--warn-bg);
+        stroke: var(--warn)
+    }
+
+    .card.tone-info .card__box {
+        fill: var(--info-bg);
+        stroke: var(--info)
+    }
+
+    .card.flying .card__box {
+        stroke: var(--c1);
+        stroke-width: 2
+    }
+
+    /* ── Charts ───────────────────────────────────────────── */
+
+    .grid {
+        stroke: var(--line)
+    }
+
+    .axis {
+        stroke: var(--line2);
+        stroke-width: 1.4
+    }
+
+    .tick {
+        font-family: var(--mono);
+        font-size: 11px;
+        fill: var(--muted)
+    }
+
+    .axis-label {
+        font-size: 12px;
+        font-weight: 500;
+        fill: var(--muted)
+    }
+
+    .bar rect {
+        fill: var(--c1)
+    }
+
+    .ser-c2 rect {
+        fill: var(--c2)
+    }
+
+    .ser-c3 rect {
+        fill: var(--c3)
+    }
+
+    .ser-bad rect {
+        fill: var(--bad)
+    }
+
+    .ser-good rect {
+        fill: var(--good)
+    }
+
+    .ser-warn rect {
+        fill: var(--warn)
+    }
+
+    .ser-info rect {
+        fill: var(--info)
+    }
+
+    .vlabel {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+        fill: var(--ink2)
+    }
+
+    .break {
+        stroke: var(--card);
+        stroke-width: 3
+    }
+
+    .line .path {
+        fill: none;
+        stroke: var(--c1);
+        stroke-width: 2.8;
+        stroke-linejoin: round
+    }
+
+    .line circle {
+        fill: var(--c1)
+    }
+
+    .line .slabel {
+        fill: var(--c1);
+        font-weight: 700
+    }
+
+    .line.ser-c2 .path {
+        stroke: var(--c2)
+    }
+
+    .line.ser-c2 circle {
+        fill: var(--c2)
+    }
+
+    .line.ser-c2 .slabel {
+        fill: var(--c2)
+    }
+
+    .line.ser-c3 .path {
+        stroke: var(--c3)
+    }
+
+    .line.ser-c3 circle {
+        fill: var(--c3)
+    }
+
+    .line.ser-c3 .slabel {
+        fill: var(--c3)
+    }
+
+    .line.ser-bad .path {
+        stroke: var(--bad)
+    }
+
+    .line.ser-bad circle {
+        fill: var(--bad)
+    }
+
+    .line.ser-bad .slabel {
+        fill: var(--bad)
+    }
+
+    .line.ser-good .path {
+        stroke: var(--good)
+    }
+
+    .line.ser-good circle {
+        fill: var(--good)
+    }
+
+    .line.ser-good .slabel {
+        fill: var(--good)
+    }
+
+    .line.ser-warn .path {
+        stroke: var(--warn)
+    }
+
+    .line.ser-warn circle {
+        fill: var(--warn)
+    }
+
+    .line.ser-warn .slabel {
+        fill: var(--warn)
+    }
+
+    .marker line {
+        stroke: var(--ink3);
+        stroke-width: 1.6;
+        stroke-dasharray: 5 4
+    }
+
+    .marker text {
+        font-size: 12px;
+        font-weight: 700;
+        fill: var(--ink)
+    }
+
+    .marker.tone-bad line {
+        stroke: var(--bad)
+    }
+
+    .marker.tone-bad text {
+        fill: var(--bad)
+    }
+
+    .marker.tone-good line {
+        stroke: var(--good)
+    }
+
+    .marker.tone-good text {
+        fill: var(--good)
+    }
+
+    .marker.tone-warn line {
+        stroke: var(--warn)
+    }
+
+    .marker.tone-warn text {
+        fill: var(--warn)
+    }
+
+    .marker.tone-info line {
+        stroke: var(--info)
+    }
+
+    .marker.tone-info text {
+        fill: var(--info)
+    }
+
+    .uptime {
+        fill: var(--good-bg);
+        stroke: var(--good)
+    }
+
+    .seg.down rect {
+        fill: var(--bad)
+    }
+
+    .seg.maint rect {
+        fill: var(--warn)
+    }
+
+    .seg text {
+        font-size: 11.5px;
+        font-weight: 600;
+        fill: var(--ink2)
+    }
+
+    .seg-key.down {
+        fill: var(--bad)
+    }
+
+    .seg-key.maint {
+        fill: var(--warn)
+    }
+
+    .legend text {
+        font-size: 12px;
+        fill: var(--muted)
+    }
+
+    .btrack {
+        fill: var(--good-bg);
+        stroke: var(--good)
+    }
+
+    .bused {
+        fill: var(--bad);
+        opacity: .85
+    }
+
+    .bover {
+        fill: var(--bad);
+        opacity: .4
+    }
+
+    .blabel {
+        font-size: 14px;
+        font-weight: 700;
+        fill: var(--ink)
+    }
+
+    .bstatus {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        font-weight: 600;
+        fill: var(--good)
+    }
+
+    .brow.over .bstatus {
+        fill: var(--bad)
+    }
+
+    .burn-tag rect {
+        fill: var(--bad-bg);
+        stroke: var(--bad)
+    }
+
+    .burn-tag text {
+        font-size: 12px;
+        font-weight: 600;
+        fill: var(--bad)
+    }
+
+    .say rect {
+        fill: var(--ink)
+    }
+
+    .say text {
+        font-family: var(--mono);
+        font-size: 14px;
+        font-weight: 700;
+        fill: var(--bg)
+    }
+
+    .cell--good {
+        color: var(--good)
+    }
+
+    .cell--bad {
+        color: var(--bad)
+    }
+
+    .say.tone-bad rect {
+        fill: var(--bad)
+    }
+
+    .say.tone-good rect {
+        fill: var(--good)
+    }
+
+    .say.tone-warn rect {
+        fill: var(--warn)
+    }
+
+    .say.tone-info rect {
+        fill: var(--info)
+    }
+
+    .say.tone-bad text, .say.tone-good text, .say.tone-warn text, .say.tone-info text {
+        fill: #fff
+    }
+
+    /* ── Matrix ─────────────────────────────────────────────────────── */
+
+    .matrix__scroll {
+        overflow-x: auto;
+    }
+
+    .matrix table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+    }
+
+    .matrix th,
+    .matrix td {
+        padding: 13px 12px;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .matrix thead th {
+        color: var(--muted);
+        font: 600 11px var(--sans);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .matrix tbody tr {
+        animation: av-fade-up 0.4s both;
+    }
+
+    .matrix tbody tr:nth-child(2) {
+        animation-delay: 0.08s;
+    }
+
+    .matrix tbody tr:nth-child(3) {
+        animation-delay: 0.16s;
+    }
+
+    .matrix tbody tr:nth-child(4) {
+        animation-delay: 0.24s;
+    }
+
+    .cell--yes {
+        color: var(--bad);
+    }
+
+    .cell--no {
+        color: var(--good);
+    }
+
+    .cell span {
+        margin-right: 4px;
+    }
+
+    .matrix__note {
+        margin: 14px 2px 0;
+        color: var(--muted);
+        font-size: 13.5px;
+    }
+
+    /* ── Quiz ───────────────────────────────────────────────────────── */
+
+    .quiz__q {
+        margin: 4px 0 16px;
+        font-size: 17px;
+        line-height: 1.5;
+        font-weight: 600;
+    }
+
+    .quiz__options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .quiz__opt {
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--bg);
+        color: var(--ink);
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 0.15s,
+        background 0.15s;
+    }
+
+    .quiz__opt code {
+        font-size: 13.5px;
+        font-weight: 600;
+    }
+
+    .quiz__opt:hover:not(:disabled) {
+        border-color: var(--t1);
+    }
+
+    .quiz__opt:disabled {
+        cursor: default;
+    }
+
+    .quiz__opt.is-correct {
+        border-color: var(--good);
+        background: var(--good-bg);
+    }
+
+    .quiz__opt.is-wrong {
+        border-color: var(--bad);
+        background: var(--bad-bg);
+    }
+
+    .quiz__opt.is-dim {
+        opacity: 0.5;
+    }
+
+    .quiz__why {
+        margin: 16px 0 0;
+        padding: 11px 14px;
+        border-radius: 10px;
+        border-left: 3px solid;
+        animation: av-fade-up 0.3s both;
+    }
+
+    .quiz__why.is-correct {
+        background: var(--good-bg);
+        border-color: var(--good);
+    }
+
+    .quiz__why.is-wrong {
+        background: var(--bad-bg);
+        border-color: var(--bad);
+    }
+
+    .quiz__retry {
+        margin-top: 10px;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--t1);
+        font: 600 14px var(--sans);
+        cursor: pointer;
+    }
+
+
+    /* Stepper */
+
+    .stepper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line)
+    }
+
+    .stepper__btn--next {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--bg)
+    }
+
+    .stepper__btn--next:hover {
+        background: var(--ink);
+        opacity: .88
+    }
+
+    .stepper__dots {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 7px
+    }
+
+    .sdot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--line);
+        transition: transform .15s, background .15s
+    }
+
+    .sdot.is-seen {
+        background: var(--faint)
+    }
+
+    .sdot.is-current {
+        background: var(--t2);
+        transform: scale(1.35)
+    }
+
+    .sdot:hover {
+        transform: scale(1.35)
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation: none !important;
+            transition: none !important
+        }
+    }
+    @media (max-width: 1180px) {
+        .stage__grid {
+            grid-template-columns:minmax(0, 1fr)
+        }
+    }
+    @media (max-width: 900px) {
+        .sidebar {
+            display: none
+        }
+
+        .vpage {
+            padding: 20px 16px 28px
+        }
+
+        .stage__head {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px
+        }
+
+        .stepper__dots {
+            display: none
+        }
+
+        .quiz__options {
+            grid-template-columns:1fr
+        }
+
+        .figure {
+            padding: 14px 12px
+        }
+
+        .figure__canvas {
+            overflow-x: auto;
+            margin: 0 -12px;
+            padding: 0 12px 4px
+        }
+
+        .av-stage {
+            min-width: 680px
+        }
+
+        .stage__side {
+            align-items: flex-start
+        }
+
+        .matrix table {
+            font-size: 12.5px
+        }
+
+        .matrix th, .matrix td {
+            padding: 10px 8px
+        }
+
+        .matrix td {
+            white-space: nowrap
+        }
+    }
+}
+
+@keyframes av-dash {
+    to {
+        stroke-dashoffset: -26;
+    }
+}
+
+@keyframes av-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+}

@@ -1,0 +1,20 @@
+id: capacity-planning
+title: How many instances for the peak?
+kind: calc
+difficulty: medium
+statement: |
+  A stateless service must handle a peak of **12,000 requests per second**. One instance degrades at 800 requests per second, so
+  you want to keep every instance at or below **70% utilisation** (560 requests per second) at peak, leaving room for spikes.
+hints:
+  - "Instances = peak load / safe load per instance, rounded up."
+  - "For N+1 add one spare instance, so the peak is still fine after one failure."
+  - "For the last part divide the peak by the capacity of the instances that remain, then express it against 800."
+parts:
+  - { id: p1, label: "Instances needed to stay at or below 70% utilisation", unit: instances, answer: 22, tolerance: 0.001 }
+  - { id: p2, label: "Instances needed to still stay at or below 70% after losing any one instance", unit: instances, answer: 23, tolerance: 0.001 }
+  - { id: p3, label: "Utilisation of each remaining instance if you run only the 22 from part 1 and one fails at peak", unit: "%", answer: 71.43, tolerance: 0.001 }
+explanation: |
+  12,000 / 560 = 21.43, so 22 instances. With 22 instances and one failure, the other 21 take 12,000 / 21 = 571 requests per second
+  each, which is 71.43% of 800. That is only slightly above the target, but it is exactly the situation where a failure at peak
+  pushes the survivors toward their degradation point. The 23rd instance is the price of surviving a failure at peak. Horizontal
+  scaling gives you this choice; a single big machine does not.

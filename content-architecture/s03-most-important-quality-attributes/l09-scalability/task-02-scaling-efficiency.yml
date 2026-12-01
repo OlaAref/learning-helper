@@ -1,0 +1,29 @@
+id: scaling-efficiency
+title: How linear is this system?
+kind: calc
+difficulty: medium
+statement: |
+  A load test of a service measured the maximum load it handles before degrading:
+
+  | Servers | Max load (requests per second) |
+  | --- | --- |
+  | 1 | 500 |
+  | 2 | 900 |
+  | 4 | 1,500 |
+  | 8 | 2,200 |
+
+  Define **scaling efficiency** as measured load divided by the load that perfect linear scalability would give
+  (`servers x 500`).
+hints:
+  - "Perfectly linear scalability with 4 servers would give 2,000 requests per second."
+  - "Efficiency = measured / (servers x 500) x 100."
+parts:
+  - { id: p1, label: "Scaling efficiency with 2 servers", unit: "%", answer: 90, tolerance: 0.001 }
+  - { id: p2, label: "Scaling efficiency with 4 servers", unit: "%", answer: 75, tolerance: 0.001 }
+  - { id: p3, label: "Scaling efficiency with 8 servers", unit: "%", answer: 55, tolerance: 0.001 }
+  - { id: p4, label: "Extra load gained by going from 4 to 8 servers", unit: requests per second, answer: 700, tolerance: 0.001 }
+explanation: |
+  Efficiency is 900/1,000 = 90%, 1,500/2,000 = 75% and 2,200/4,000 = 55%. Doubling from 4 to 8 servers (twice the cost) bought
+  only 700 more requests per second, where a single server alone gave 500. This is sub-linear scalability caused by coordination
+  overhead. If efficiency kept falling until total load decreased, scalability would be negative: adding resources would make
+  things worse. Compare designs by this curve, not by the first doubling.

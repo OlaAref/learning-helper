@@ -1,0 +1,113 @@
+questions:
+  - id: q1
+    prompt: |
+      What is an **SLA**?
+    options:
+      - "An internal engineering goal for response time"
+      - "A legal agreement between the provider and its users that promises a quality of service and states the penalties if it is not delivered"
+      - "A number measured by the monitoring system"
+      - "A deployment pipeline"
+    answer: 1
+    explanation: |
+      The SLA (service level agreement) is a contract: promises about availability, performance, data durability and time to respond to
+      failures, plus the consequences (full or partial refunds, subscription extensions, service credits). A simple test from the Google
+      SRE book: ask what happens if the objective is missed. If nothing explicit does, it is an SLO, not an SLA.
+  - id: q2
+    prompt: |
+      "Availability of at least 99.9% and 90th percentile response time under 100 ms." What are these?
+    options:
+      - "SLIs"
+      - "SLOs: target values for the quality attributes of the service"
+      - "SLAs only"
+      - "Constraints"
+    answer: 1
+    explanation: |
+      An SLO (service level objective) is an individual goal: a target value or range for something the service must meet. The quality
+      attribute requirements gathered at the start of the design process become SLOs. If there is an SLA, each SLO is an individual
+      promise inside it; even systems without an SLA need SLOs so users know what to expect.
+  - id: q3
+    prompt: |
+      "Last month 99.94% of user requests returned a successful response." What is this?
+    options:
+      - "An SLO"
+      - "An SLA"
+      - "An SLI: a quantitative measure of compliance, calculated from monitoring or logs and compared with the SLO"
+      - "A constraint"
+    answer: 2
+    explanation: |
+      An SLI (service level indicator) is the actual number measured. The successful-request ratio is an indicator of availability and
+      is compared to an availability SLO such as three nines. Latency SLIs are bucketed into time windows and summarised by an average or a
+      percentile.
+  - id: q4
+    prompt: |
+      Why does the lecture say it was so important that quality attributes be measurable and testable?
+    options:
+      - "Because managers like numbers"
+      - "Without measurable attributes there are no SLIs, so we cannot prove we meet the SLOs, and we cannot prove we meet the SLA, which is a legal contract"
+      - "Because it makes the code shorter"
+      - "Because SLOs are optional"
+    answer: 1
+    explanation: |
+      The chain is: measurable attribute, SLI that measures it, SLO that sets the target, SLA that contractually promises it. If the first
+      link is vague ("fast"), nothing downstream can be verified.
+  - id: q5
+    prompt: |
+      Who typically has the most control over the SLOs and SLIs?
+    options:
+      - "The business and legal teams"
+      - "Software engineers and architects; the business and legal teams write the SLA"
+      - "Nobody"
+      - "The customers"
+    answer: 1
+    explanation: |
+      The SLA is crafted by business and legal teams. Engineers and architects define the SLOs and the SLIs that track them, and design the
+      architecture to meet them. The Google SRE book adds that choosing targets is not purely technical: product and business
+      implications must be reflected.
+  - id: q6
+    prompt: |
+      Your service can technically reach 99.999% availability today. What does the lecture advise for the SLO?
+    options:
+      - "Commit to exactly 99.999%"
+      - "Commit to much less than you can deliver, to save cost and leave a budget for unexpected issues; use a looser external objective and a more aggressive internal one"
+      - "Do not define any SLO"
+      - "Promise 100% to attract customers"
+    answer: 1
+    explanation: |
+      Example from the lecture: externally promise 99.9% while internally aiming for 99.99%. You strive for better quality, and missing the
+      internal bar does not trigger penalties. The SRE book adds "don't pick a target based on current performance" and "avoid absolutes".
+  - id: q7
+    prompt: |
+      Which is the better SLO strategy?
+    options:
+      - "An objective for every indicator we can measure"
+      - "A few objectives around the metrics users care about the most, so the architecture can focus on them"
+      - "Only internal objectives, never published"
+      - "No objectives until the first outage"
+    answer: 1
+    explanation: |
+      Too many SLOs are hard to prioritise equally. Start from what users care about, then find the SLIs that track those objectives. The
+      SRE book states it the same way: have as few SLOs as possible, and if you can never win a priority discussion by quoting one, it is not worth having.
+  - id: q8
+    prompt: |
+      Predict: the external SLO promises 99.9% per 30-day month and the internal SLO is 99.99%. A 30-minute outage happens in the month. What is the outcome?
+    options:
+      - "Both objectives are met"
+      - "The external SLO is met (budget 43.2 min, 13.2 min left) but the internal one is missed (budget 4.32 min), so engineers investigate without any contractual penalty"
+      - "Both objectives are missed and penalties apply"
+      - "Only the internal one is met"
+    answer: 1
+    explanation: |
+      30 minutes is within the external 43.2-minute error budget but far above the internal 4.32-minute budget. This is the purpose of
+      the gap: the internal objective triggers the engineering response early, while the external promise (and its penalty) stays safe.
+  - id: q9
+    prompt: |
+      Which item belongs in the lecture's **recovery plan** for the case when SLIs show an SLO is being missed?
+    options:
+      - "Automatic alerts to engineers, automatic failovers, restarts, rollbacks or autoscaling policies, and predefined handbooks so the on-call person does not improvise"
+      - "A promotion for the on-call engineer"
+      - "Delete the SLO"
+      - "Wait to see whether customers notice"
+    answer: 0
+    explanation: |
+      The plan is decided ahead of time for long downtime, degraded performance, or a sudden number of bug reports. A written runbook
+      removes improvisation during an emergency.

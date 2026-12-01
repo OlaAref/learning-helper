@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type {ReactNode} from 'react'
 
 const Svg = ({ children, size = 16, stroke = 2 }: { children: ReactNode; size?: number; stroke?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={stroke}
@@ -27,3 +27,18 @@ export const LayersIcon = () => (
   <Svg size={24} stroke={1.8}><path d="M12 3l9 5-9 5-9-5z" /><path d="M3 13l9 5 9-5" /><path d="M3 17.5l9 5 9-5" /></Svg>
 )
 export const BigSyncIcon = () => <Svg size={24} stroke={1.8}><path d="M20 11a8 8 0 10-2.3 5.7" /><path d="M20 4v7h-7" /></Svg>
+export const NetworkIcon = () => (
+    <Svg size={24} stroke={1.8}>
+        <rect x="9" y="3" width="6" height="5" rx="1"/>
+        <rect x="3" y="16" width="6" height="5" rx="1"/>
+        <rect x="15" y="16" width="6" height="5" rx="1"/>
+        <path d="M12 8v4M6 16v-2h12v2"/>
+    </Svg>
+)
+export const CubeIcon = () => (
+    <Svg size={24} stroke={1.8}>
+        <path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z"/>
+        <path d="M4 7.4l8 4.6 8-4.6"/>
+        <path d="M12 12v9.2"/>
+    </Svg>
+)

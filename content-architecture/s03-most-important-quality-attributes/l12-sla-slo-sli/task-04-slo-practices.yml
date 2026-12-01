@@ -1,0 +1,22 @@
+id: slo-practices
+title: Good and poor SLO practice
+kind: classify
+difficulty: medium
+statement: |
+  Judge each approach to choosing objectives and indicators.
+hints:
+  - "Think of users first, few objectives, realistic targets with a safety margin, and a plan for when the indicators go red."
+categories: [ "Good practice", "Poor practice" ]
+items:
+  - { id: i1, text: "Create an SLO for every metric our dashboards can show", category: "Poor practice" }
+  - { id: i2, text: "Start from the metrics users care about most, then find the SLIs that track them", category: "Good practice" }
+  - { id: i3, text: "Promise five nines publicly because the system currently achieves it", category: "Poor practice" }
+  - { id: i4, text: "Promise 99.9% externally and aim for 99.99% internally", category: "Good practice" }
+  - { id: i5, text: "Keep the number of SLOs small enough to focus the architecture on them", category: "Good practice" }
+  - { id: i6, text: "Skip the recovery plan: the SLOs are realistic so they will always be met", category: "Poor practice" }
+  - { id: i7, text: "No SLA exists for a free internal tool, so we define no objectives for it", category: "Poor practice" }
+  - { id: i8, text: "Write alerts, failover, rollback and autoscaling policies and a handbook for the on-call engineer before launch", category: "Good practice" }
+explanation: |
+  The lecture's four considerations: choose objectives around what users care about; fewer objectives are better; set realistic goals
+  with an error budget, often a looser external and tighter internal objective; and prepare a recovery plan. Even without an SLA,
+  objectives must exist or users do not know what to expect. The Google SRE book adds "don't pick a target based on current performance".

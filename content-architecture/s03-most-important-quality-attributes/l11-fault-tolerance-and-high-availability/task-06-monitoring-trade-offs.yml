@@ -1,0 +1,21 @@
+id: monitoring-trade-offs
+title: Which monitoring mistakes can you live with?
+kind: classify
+difficulty: medium
+statement: |
+  A monitoring service does not have to be perfect, but some mistakes are acceptable and others are not. Judge each behaviour.
+hints:
+  - "A false positive wastes capacity. A false negative leaves a broken server serving users."
+  - "Consider what a long detection time does to MTTR."
+categories: [ "Acceptable trade-off", "Unacceptable" ]
+items:
+  - { id: i1, text: "Takes a healthy instance out of rotation during a long garbage collection pause, then puts it back", category: "Acceptable trade-off" }
+  - { id: i2, text: "A crashed instance stays in rotation for hours because the monitor never noticed", category: "Unacceptable" }
+  - { id: i3, text: "Removes a healthy instance after a short network blip between the monitor and the instance", category: "Acceptable trade-off" }
+  - { id: i4, text: "Only checks that the process is running, so an instance returning errors for every request is never flagged", category: "Unacceptable" }
+  - { id: i5, text: "Waits ten minutes without a heartbeat before declaring failure to avoid ever raising a false alarm", category: "Unacceptable" }
+  - { id: i6, text: "Flags a host whose error rate per minute is exceptionally high, even though the process is alive", category: "Acceptable trade-off" }
+explanation: |
+  The lecture accepts false positives because they only cost some capacity, and rejects false negatives because broken servers
+  keep failing user requests. A very long timeout reduces false positives but adds directly to MTTR, which lowers availability.
+  Looking at error rates and response times, not only at "is the process alive", catches failures that a simple ping would miss.

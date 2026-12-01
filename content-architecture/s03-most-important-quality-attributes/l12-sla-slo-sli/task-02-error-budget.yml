@@ -1,0 +1,20 @@
+id: error-budget
+title: Spend the error budget
+kind: calc
+difficulty: medium
+statement: |
+  A service has an **external** availability SLO of 99.9% and a stricter **internal** SLO of 99.99%, both over a 30-day month
+  (43,200 minutes). The *error budget* is the downtime the objective allows. A single outage of 30 minutes happens this month.
+hints:
+  - "Error budget = (1 - SLO) x period."
+  - "Remaining budget = budget - downtime. A negative value means the objective is missed by that many minutes."
+parts:
+  - { id: p1, label: "External error budget (99.9%)", unit: minutes, answer: 43.2, tolerance: 0.001 }
+  - { id: p2, label: "Internal error budget (99.99%)", unit: minutes, answer: 4.32, tolerance: 0.001 }
+  - { id: p3, label: "External budget left after the 30-minute outage", unit: minutes, answer: 13.2, tolerance: 0.001 }
+  - { id: p4, label: "By how many minutes the 30-minute outage overspends the internal budget", unit: minutes, answer: 25.68, tolerance: 0.001 }
+explanation: |
+  External budget 43.2 min, internal 4.32 min. After the outage, 13.2 minutes of external budget remain, so the SLA is not breached and
+  no penalty is paid. The internal objective is overspent by 25.68 minutes, which is the signal for engineers to look at the failure and
+  the recovery plan. The Google SRE book turns this into the error budget: whatever availability you do not need can be spent on
+  launching features faster, as long as the budget is not overspent.
